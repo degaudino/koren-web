@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { DrevoNahled } from '@/components/DrevoNahled'
 import { Galerie, type GalerieItem } from '@/components/Galerie'
 import { Letokruhy } from '@/components/Letokruhy'
+import { Paticka } from '@/components/Paticka'
 import { PoptavkaForm } from '@/components/PoptavkaForm'
 import { asMedia, getContent, labelOf } from '@/lib/content'
 import { DREVINY, PODNOZE, TYPY_STOLU } from '@/payload/options'
@@ -221,20 +222,7 @@ export default async function HomePage() {
         </section>
       </main>
 
-      <footer className="bg-orech text-jasan/80">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-10 text-base md:flex-row md:items-center md:px-10">
-          <p className="font-display text-xl font-extrabold text-jasan" style={{ fontVariationSettings: "'wdth' 75" }}>
-            {nastaveni.nazevFirmy}
-          </p>
-          <p>
-            {[nastaveni.provozovatel, nastaveni.ico && `IČO ${nastaveni.ico}`].filter(Boolean).join(', ')}
-          </p>
-          <div className="flex gap-6 md:ml-auto">
-            {nastaveni.instagram && <a href={nastaveni.instagram} className="hover:text-jasan">Instagram</a>}
-            {nastaveni.facebook && <a href={nastaveni.facebook} className="hover:text-jasan">Facebook</a>}
-          </div>
-        </div>
-      </footer>
+      <Paticka nastaveni={nastaveni} />
     </>
   )
 }

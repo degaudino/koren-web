@@ -70,7 +70,7 @@ export const Poptavky: CollectionConfig = {
     },
     {
       name: 'souhlas',
-      label: 'Souhlas se zpracováním osobních údajů',
+      label: 'Potvrdil(a) seznámení se zásadami osobních údajů',
       type: 'checkbox',
       admin: { readOnly: true },
     },

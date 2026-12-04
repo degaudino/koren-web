@@ -29,7 +29,7 @@ const schema = z.object({
   typStolu: z.enum(['', ...TYPY_STOLU.map((t) => t.value)] as [string, ...string[]]),
   rozmery: z.string().trim().max(100),
   zprava: z.string().trim().max(3000, { error: 'Zpráva je příliš dlouhá (max. 3 000 znaků).' }),
-  souhlas: z.literal('on', { error: 'Bez souhlasu vám nemůžeme odpovědět.' }),
+  souhlas: z.literal('on', { error: 'Potvrďte prosím, že jste se seznámili se zásadami zpracování osobních údajů.' }),
 })
 
 export async function odeslatPoptavku(_prev: PoptavkaState, formData: FormData): Promise<PoptavkaState> {

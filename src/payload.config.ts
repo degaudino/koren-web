@@ -14,6 +14,7 @@ import { Realizace } from './payload/collections/Realizace'
 import { Users } from './payload/collections/Users'
 import { Nastaveni } from './payload/globals/Nastaveni'
 import { Stranka } from './payload/globals/Stranka'
+import { Zasady } from './payload/globals/Zasady'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -48,7 +49,7 @@ export default buildConfig({
     fallbackLanguage: 'cs',
   },
   collections: [Realizace, Media, Poptavky, Prilohy, Users],
-  globals: [Stranka, Nastaveni],
+  globals: [Stranka, Nastaveni, Zasady],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

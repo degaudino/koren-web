@@ -96,10 +96,12 @@ export interface Config {
   globals: {
     stranka: Stranka;
     nastaveni: Nastaveni;
+    zasady: Zasady;
   };
   globalsSelect: {
     stranka: StrankaSelect<false> | StrankaSelect<true>;
     nastaveni: NastaveniSelect<false> | NastaveniSelect<true>;
+    zasady: ZasadySelect<false> | ZasadySelect<true>;
   };
   locale: null;
   widgets: {
@@ -650,6 +652,28 @@ export interface Nastaveni {
   createdAt?: string | null;
 }
 /**
+ * Text stránky se zásadami zpracování osobních údajů. Údaje o správci (název, IČO, adresa, e-mail) se doplní automaticky z Nastavení webu.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "zasady".
+ */
+export interface Zasady {
+  id: number;
+  ucinnostOd?: string | null;
+  /**
+   * Předvyplněný je výchozí návrh – upravte ho podle skutečnosti. Když je seznam prázdný, zobrazí se výchozí text. Odstavce oddělte prázdným řádkem, odrážky začněte „- “.
+   */
+  sekce?:
+    | {
+        nadpis: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "stranka_select".
  */
@@ -750,6 +774,23 @@ export interface NastaveniSelect<T extends boolean = true> {
   seoTitle?: T;
   seoDescription?: T;
   ogImage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "zasady_select".
+ */
+export interface ZasadySelect<T extends boolean = true> {
+  ucinnostOd?: T;
+  sekce?:
+    | T
+    | {
+        nadpis?: T;
+        text?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

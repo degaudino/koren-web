@@ -14,6 +14,16 @@ test.describe('Frontend', () => {
     await page.getByRole('button', { name: 'Odeslat poptávku' }).click()
 
     await expect(page.getByText('Napište, jak vám máme říkat.')).toBeVisible()
-    await expect(page.getByText('Bez souhlasu vám nemůžeme odpovědět.')).toBeVisible()
+    await expect(page.getByText('Potvrďte prosím, že jste se seznámili se zásadami')).toBeVisible()
+  })
+
+  test('zásady osobních údajů jsou dostupné z formuláře i patičky', async ({ page }) => {
+    await page.goto('http://localhost:3000')
+    await expect(page.locator('footer').getByRole('link', { name: 'Zásady osobních údajů' })).toBeVisible()
+
+    await page.goto('http://localhost:3000/zasady-ochrany-osobnich-udaju')
+    await expect(page.locator('h1')).toHaveText('Zásady zpracování osobních údajů')
+    await expect(page.getByRole('heading', { name: 'Kdo s vašimi údaji zachází' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Vaše práva' })).toBeVisible()
   })
 })

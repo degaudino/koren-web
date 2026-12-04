@@ -20,6 +20,15 @@ export const getContent = cache(async () => {
   return { stranka, nastaveni, realizace: realizace.docs }
 })
 
+export const getZasady = cache(async () => {
+  const payload = await getPayload({ config })
+  const [nastaveni, zasady] = await Promise.all([
+    payload.findGlobal({ slug: 'nastaveni', depth: 0 }),
+    payload.findGlobal({ slug: 'zasady', depth: 0 }),
+  ])
+  return { nastaveni, zasady }
+})
+
 /** Vrátí média jen pokud jsou načtená (depth ≥ 1) a mají URL. */
 export function asMedia(value: unknown): Media | null {
   if (value && typeof value === 'object' && 'url' in value && (value as Media).url) {

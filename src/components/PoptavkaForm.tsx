@@ -1,8 +1,10 @@
 'use client'
 
+import Link from 'next/link'
 import { useActionState, useEffect, useRef } from 'react'
 
 import { odeslatPoptavku, type PoptavkaState } from '@/app/(frontend)/actions'
+import { ZASADY_URL } from '@/components/Paticka'
 
 type Props = {
   typy: { value: string; label: string }[]
@@ -107,7 +109,13 @@ export function PoptavkaForm({ typy, podekovani }: Props) {
             aria-invalid={e.souhlas ? true : undefined}
             aria-describedby={e.souhlas ? 'souhlas-chyba' : undefined}
           />
-          <span>Souhlasím, že mé údaje použijete k odpovědi na tuto poptávku.</span>
+          <span>
+            Beru na vědomí, že mé údaje použijete k odpovědi na tuto poptávku podle{' '}
+            <Link href={ZASADY_URL} target="_blank" className="underline decoration-dub underline-offset-4">
+              zásad zpracování osobních údajů
+            </Link>
+            .
+          </span>
         </label>
         {e.souhlas && <Chyba id="souhlas-chyba">{e.souhlas[0]}</Chyba>}
       </div>
