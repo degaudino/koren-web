@@ -29,6 +29,36 @@ export const getKontakt = cache(async () => {
   return { nastaveni, kontakt }
 })
 
+/** Publikované články, nejnovější první. */
+export const getClanky = cache(async () => {
+  const payload = await getPayload({ config })
+  const [nastaveni, clanky] = await Promise.all([
+    payload.findGlobal({ slug: 'nastaveni', depth: 0 }),
+    payload.find({
+      collection: 'clanky',
+      where: { _status: { equals: 'published' } },
+      sort: '-datumPublikace',
+      depth: 1,
+      limit: 100,
+    }),
+  ])
+  return { nastaveni, clanky: clanky.docs }
+})
+
+export const getClanek = cache(async (slug: string) => {
+  const payload = await getPayload({ config })
+  const [nastaveni, vysledek] = await Promise.all([
+    payload.findGlobal({ slug: 'nastaveni', depth: 0 }),
+    payload.find({
+      collection: 'clanky',
+      where: { slug: { equals: slug }, _status: { equals: 'published' } },
+      depth: 2,
+      limit: 1,
+    }),
+  ])
+  return { nastaveni, clanek: vysledek.docs[0] ?? null }
+})
+
 export const getZasady = cache(async () => {
   const payload = await getPayload({ config })
   const [nastaveni, zasady] = await Promise.all([

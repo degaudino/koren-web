@@ -8,6 +8,7 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
 
+import { CLANKY_VYCHOZI } from '@/lib/clankyVychozi'
 import { KONTAKT_VYCHOZI } from '@/lib/kontaktVychozi'
 
 import { nastaveni, realizace, stranka } from './data'
@@ -16,6 +17,15 @@ const force = process.argv.includes('--force')
 const context = { disableRevalidate: true }
 
 const payload = await getPayload({ config })
+
+// ukázkové články – jen když žádné nejsou (i u webu, který už obsah má)
+const { totalDocs: pocetClanku } = await payload.count({ collection: 'clanky' })
+if (!pocetClanku) {
+  payload.logger.info('Zakládám ukázkové články…')
+  for (const clanek of CLANKY_VYCHOZI) {
+    await payload.create({ collection: 'clanky', data: { ...clanek, _status: 'published' }, context })
+  }
+}
 
 const existing = await payload.findGlobal({ slug: 'stranka', depth: 0 })
 if (existing.hero?.nadpis && !force) {

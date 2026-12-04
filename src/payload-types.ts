@@ -68,6 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     realizace: Realizace;
+    clanky: Clanky;
     media: Media;
     poptavky: Poptavky;
     prilohy: Prilohy;
@@ -80,6 +81,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     realizace: RealizaceSelect<false> | RealizaceSelect<true>;
+    clanky: ClankySelect<false> | ClankySelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     poptavky: PoptavkySelect<false> | PoptavkySelect<true>;
     prilohy: PrilohySelect<false> | PrilohySelect<true>;
@@ -220,6 +222,52 @@ export interface Media {
   };
 }
 /**
+ * Články na stránce /clanky. Na webu se zobrazí jen publikované – rozpracovaný článek uložte jako koncept.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clanky".
+ */
+export interface Clanky {
+  id: number;
+  nazev: string;
+  /**
+   * Krátké shrnutí – zobrazí se v přehledu článků a ve vyhledávačích.
+   */
+  perex: string;
+  obrazek?: (number | null) | Media;
+  obsah: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  /**
+   * Část adresy za /clanky/. Prázdné = vytvoří se z názvu.
+   */
+  slug?: string | null;
+  datumPublikace: string;
+  /**
+   * Prázdné = název článku.
+   */
+  seoTitle?: string | null;
+  /**
+   * Prázdné = perex.
+   */
+  seoDescription?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "poptavky".
  */
@@ -316,6 +364,10 @@ export interface PayloadLockedDocument {
         value: number | Realizace;
       } | null)
     | ({
+        relationTo: 'clanky';
+        value: number | Clanky;
+      } | null)
+    | ({
         relationTo: 'media';
         value: number | Media;
       } | null)
@@ -390,6 +442,23 @@ export interface RealizaceSelect<T extends boolean = true> {
   poradi?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clanky_select".
+ */
+export interface ClankySelect<T extends boolean = true> {
+  nazev?: T;
+  perex?: T;
+  obrazek?: T;
+  obsah?: T;
+  slug?: T;
+  datumPublikace?: T;
+  seoTitle?: T;
+  seoDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

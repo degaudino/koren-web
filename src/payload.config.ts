@@ -9,6 +9,7 @@ import sharp from 'sharp'
 
 import { migrations } from './migrations'
 
+import { Clanky } from './payload/collections/Clanky'
 import { Media } from './payload/collections/Media'
 import { Poptavky } from './payload/collections/Poptavky'
 import { Prilohy } from './payload/collections/Prilohy'
@@ -51,7 +52,7 @@ export default buildConfig({
     supportedLanguages: { cs },
     fallbackLanguage: 'cs',
   },
-  collections: [Realizace, Media, Poptavky, Prilohy, Users],
+  collections: [Realizace, Clanky, Media, Poptavky, Prilohy, Users],
   globals: [Stranka, Kontakt, Nastaveni, Zasady],
   editor: lexicalEditor(),
   // Web používá jen REST API a Local API – GraphQL není potřeba

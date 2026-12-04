@@ -49,4 +49,28 @@ test.describe('Frontend', () => {
     await page.getByRole('navigation', { name: 'Hlavní (mobil)' }).getByRole('link', { name: 'Kontakt' }).click()
     await expect(page).toHaveURL(/\/kontakt$/)
   })
+
+  test('články: přehled, detail a návrat zpět', async ({ page }) => {
+    await page.goto('http://localhost:3000')
+    await page.getByRole('navigation', { name: 'Hlavní', exact: true }).getByRole('link', { name: 'Články' }).click()
+
+    await expect(page).toHaveURL(/\/clanky$/)
+    await expect(page.locator('h1')).toHaveText('Z dílny')
+
+    const prvni = page.locator('main article h2 a').first()
+    const nazev = (await prvni.textContent())!.trim()
+    await prvni.click()
+
+    await expect(page).toHaveURL(/\/clanky\/[a-z0-9-]+$/)
+    await expect(page.locator('h1')).toHaveText(nazev)
+    await expect(page.getByRole('navigation', { name: 'Hlavní', exact: true }).getByRole('link', { name: 'Články' })).toHaveAttribute('aria-current', 'page')
+
+    await page.getByRole('link', { name: '← Všechny články' }).click()
+    await expect(page).toHaveURL(/\/clanky$/)
+  })
+
+  test('neexistující článek vrátí 404', async ({ page }) => {
+    const odpoved = await page.goto('http://localhost:3000/clanky/tento-clanek-neexistuje')
+    expect(odpoved?.status()).toBe(404)
+  })
 })

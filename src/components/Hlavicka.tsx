@@ -3,11 +3,13 @@ import Link from 'next/link'
 import { MenuMobil } from './MenuMobil'
 
 export const KONTAKT_URL = '/kontakt'
+export const CLANKY_URL = '/clanky'
 
 const ODKAZY = [
   { href: '/#stoly', label: 'Naše stoly' },
   { href: '/#postup', label: 'Jak to probíhá' },
   { href: '/#otazky', label: 'Otázky' },
+  { href: CLANKY_URL, label: 'Články' },
   { href: KONTAKT_URL, label: 'Kontakt' },
 ]
 
