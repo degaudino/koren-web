@@ -6,7 +6,7 @@ FROM node:22-bookworm-slim
 
 ENV NEXT_TELEMETRY_DISABLED=1 \
     COREPACK_ENABLE_DOWNLOAD_PROMPT=0
-RUN corepack enable && corepack prepare pnpm@12.3.4 --activate
+RUN corepack enable && corepack prepare pnpm@12.26.0 --activate
 
 WORKDIR /app
 
