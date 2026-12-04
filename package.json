@@ -18,7 +18,7 @@
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/index.ts",
     "seed:start": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/index.ts -- --pri-startu",
-    "start:prod": "pnpm seed:start && pnpm start",
+    "start:prod": "node scripts/kontrola-startu.mjs && pnpm seed:start && pnpm start",
     "seed:force": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/index.ts -- --force"
   },
   "dependencies": {
