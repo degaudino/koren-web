@@ -74,7 +74,9 @@ Měřicí kódy se nevkládají do kódu webu, spravují se v Google Tag Manager
 
 1. V GTM vytvořte kontejner typu *Web* a zkopírujte jeho ID (`GTM-XXXXXXX`).
 2. Nejdřív v administraci upravte **Zásady osobních údajů → sekce Cookies**. Výchozí text uvádí, že web cookies pro měření nepoužívá.
-3. ID vložte do **Nastavení webu → Měření a cookies**. Web pak načte GTM a zobrazí cookies lištu. Prázdné pole znamená žádné měření ani lištu.
+3. ID vložte do **Nastavení webu → Měření a cookies**. Web pak načte GTM a zobrazí cookies lištu. Prázdné pole znamená žádné měření.
+
+Přepínač **Zobrazovat cookies lištu i bez GTM (testování)** (výchozí: zapnuto) ukáže lištu i bez ID kontejneru, aby šel vyzkoušet vzhled a chování. Nic se přitom neměří. Pokud GTM nepoužíváte, po testování ho vypněte.
 
 Jak to funguje:
 

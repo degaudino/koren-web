@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { NastaveniCookies } from '@/components/CookieLista'
 import { Logo } from '@/components/Logo'
 import { KONTAKT_URL } from '@/components/Hlavicka'
-import { gtmId } from '@/lib/mereni'
+import { zobrazitListu } from '@/lib/mereni'
 import { ZASADY_URL } from '@/lib/odkazy'
 import type { Nastaveni } from '@/payload-types'
 
@@ -20,7 +20,7 @@ export function Paticka({ nastaveni }: { nastaveni: Nastaveni }) {
           <Link href={ZASADY_URL} className="hover:text-jasan">
             Zásady osobních údajů
           </Link>
-          {gtmId(nastaveni.gtmId) && <NastaveniCookies className="cursor-pointer hover:text-jasan" />}
+          {zobrazitListu(nastaveni) && <NastaveniCookies className="cursor-pointer hover:text-jasan" />}
           {nastaveni.instagram && <a href={nastaveni.instagram} className="hover:text-jasan">Instagram</a>}
           {nastaveni.facebook && <a href={nastaveni.facebook} className="hover:text-jasan">Facebook</a>}
         </div>

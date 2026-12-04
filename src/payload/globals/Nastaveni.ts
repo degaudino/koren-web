@@ -75,6 +75,16 @@ export const Nastaveni: GlobalConfig = {
                   ? true
                   : 'Zadejte ID ve tvaru GTM-XXXXXXX (najdete ho v Google Tag Manageru vpravo nahoře).',
             },
+            {
+              name: 'cookieListaBezGtm',
+              label: 'Zobrazovat cookies lištu i bez GTM (testování)',
+              type: 'checkbox',
+              defaultValue: true,
+              admin: {
+                description:
+                  'Lišta se ukáže i s prázdným ID kontejneru – pro vyzkoušení vzhledu a chování. Nic se přitom neměří. Bez GTM web cookies pro měření nepoužívá, takže po testování přepínač vypněte (nebo vyplňte ID GTM).',
+              },
+            },
           ],
         },
         {

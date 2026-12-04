@@ -4,7 +4,7 @@ import React from 'react'
 
 import { CookieLista } from '@/components/CookieLista'
 import { asMedia, getContent } from '@/lib/content'
-import { gtmId, gtmSkript } from '@/lib/mereni'
+import { gtmId, gtmSkript, zobrazitListu } from '@/lib/mereni'
 import './styles.css'
 
 // Obsah se čte z databáze při každém požadavku (SQLite je lokální a rychlá).
@@ -46,8 +46,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { nastaveni } = await getContent()
-  // Google Tag Manager a cookies lišta jen s vyplněným ID kontejneru (Nastavení webu → Měření a cookies)
+  // Nastavení webu → Měření a cookies: GTM jen s vyplněným ID, lišta i v testovacím režimu bez GTM
   const gtm = gtmId(nastaveni.gtmId)
+  const lista = zobrazitListu(nastaveni)
   return (
     <html lang="cs" className={`${bricolage.variable} ${sourceSerif.variable}`}>
       {gtm && (
@@ -58,7 +59,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       )}
       <body>
         {children}
-        {gtm && <CookieLista />}
+        {lista && <CookieLista />}
       </body>
     </html>
   )

@@ -779,6 +779,10 @@ export interface Nastaveni {
    * Po vyplnění se na webu načte Google Tag Manager a zobrazí se cookies lišta. Měřicí kódy (Google Analytics, Meta Pixel…) pak spravujete v GTM – spustí se až po souhlasu návštěvníka. Prázdné = žádné měření ani lišta. Před vyplněním upravte sekci „Cookies“ v Zásadách osobních údajů – teď uvádí, že web cookies pro měření nepoužívá.
    */
   gtmId?: string | null;
+  /**
+   * Lišta se ukáže i s prázdným ID kontejneru – pro vyzkoušení vzhledu a chování. Nic se přitom neměří. Bez GTM web cookies pro měření nepoužívá, takže po testování přepínač vypněte (nebo vyplňte ID GTM).
+   */
+  cookieListaBezGtm?: boolean | null;
   seoTitle: string;
   seoDescription?: string | null;
   ogImage?: (number | null) | Media;
@@ -947,6 +951,7 @@ export interface NastaveniSelect<T extends boolean = true> {
   instagram?: T;
   facebook?: T;
   gtmId?: T;
+  cookieListaBezGtm?: T;
   seoTitle?: T;
   seoDescription?: T;
   ogImage?: T;

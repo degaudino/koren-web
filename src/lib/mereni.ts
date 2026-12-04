@@ -9,6 +9,11 @@ export function gtmId(hodnota: unknown): string | null {
   return GTM_ID.test(id) ? id : null
 }
 
+/** Lišta se zobrazí s platným ID GTM, nebo když je v administraci zapnuté testovací zobrazení. */
+export function zobrazitListu(nastaveni: { gtmId?: string | null; cookieListaBezGtm?: boolean | null }): boolean {
+  return Boolean(gtmId(nastaveni.gtmId) || nastaveni.cookieListaBezGtm)
+}
+
 /** Název cookie, do které lišta ukládá souhlas (výchozí název knihovny vanilla-cookieconsent). */
 export const SOUHLAS_COOKIE = 'cc_cookie'
 

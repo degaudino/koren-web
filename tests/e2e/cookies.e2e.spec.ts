@@ -7,12 +7,15 @@ import config from '../../src/payload.config.js'
 test.describe.configure({ mode: 'serial' })
 
 const TEST_GTM = 'GTM-TEST123'
-let puvodniGtm: string | null | undefined
+type Mereni = { gtmId: string | null; cookieListaBezGtm: boolean }
+let puvodni: Mereni
 
-async function nastavitGtm(hodnota: string | null) {
+async function nastavit(data: Partial<Mereni>) {
   const payload = await getPayload({ config })
-  await payload.updateGlobal({ slug: 'nastaveni', data: { gtmId: hodnota } })
+  await payload.updateGlobal({ slug: 'nastaveni', data })
 }
+/** GTM s ID, testovací zobrazení vypnuté – lišta je tu kvůli GTM. */
+const nastavitGtm = (gtmId: string | null) => nastavit({ gtmId, cookieListaBezGtm: false })
 
 /** Skutečný GTM nenačítáme – zachytíme požadavek a vrátíme prázdný skript. */
 async function bezGoogle(page: Page) {
@@ -41,19 +44,34 @@ const lista = (page: Page) => page.getByRole('region', { name: 'Cookies na naše
 test.describe('Cookies lišta a Google Tag Manager', () => {
   test.beforeAll(async () => {
     const payload = await getPayload({ config })
-    puvodniGtm = (await payload.findGlobal({ slug: 'nastaveni' })).gtmId
+    const n = await payload.findGlobal({ slug: 'nastaveni' })
+    puvodni = { gtmId: n.gtmId ?? null, cookieListaBezGtm: n.cookieListaBezGtm ?? false }
   })
   test.afterAll(async () => {
-    await nastavitGtm(puvodniGtm ?? null)
+    await nastavit(puvodni)
   })
 
-  test('bez ID kontejneru se GTM ani lišta nenačtou', async ({ page }) => {
+  test('bez ID kontejneru a bez testovacího zobrazení se GTM ani lišta nenačtou', async ({ page }) => {
     await nastavitGtm(null)
     const pozadavky = await bezGoogle(page)
     await page.goto('http://localhost:3000/')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await expect(lista(page)).toBeHidden()
     await expect(page.getByRole('button', { name: 'Nastavení cookies' })).toHaveCount(0)
+    expect(pozadavky).toHaveLength(0)
+  })
+
+  test('testovací zobrazení: lišta funguje i bez GTM, Google se nenačte', async ({ page }) => {
+    await nastavit({ gtmId: null, cookieListaBezGtm: true })
+    const pozadavky = await bezGoogle(page)
+    await page.goto('http://localhost:3000/')
+    await expect(lista(page)).toBeVisible()
+    await lista(page).getByRole('button', { name: 'Přijmout vše' }).click()
+    await expect(lista(page)).toBeHidden()
+    await expect.poll(() => dataLayer(page)).toContainEqual({ event: 'cookie_consent_update', cookie_consent: { analytics: true, marketing: true } })
+
+    await page.getByRole('button', { name: 'Nastavení cookies' }).click()
+    await expect(page.getByRole('dialog', { name: 'Nastavení cookies' })).toBeVisible()
     expect(pozadavky).toHaveLength(0)
   })
 

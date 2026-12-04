@@ -4,6 +4,7 @@ import * as migration_20261204_121739_clanky from './20261204_121739_clanky';
 import * as migration_20261204_123405_clanky_stranka from './20261204_123405_clanky_stranka';
 import * as migration_20261204_155253_vice_priloh from './20261204_155253_vice_priloh';
 import * as migration_20261204_164212_mereni from './20261204_164212_mereni';
+import * as migration_20261204_172204_cookie_lista_bez_gtm from './20261204_172204_cookie_lista_bez_gtm';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20261204_164212_mereni.up,
     down: migration_20261204_164212_mereni.down,
-    name: '20261204_164212_mereni'
+    name: '20261204_164212_mereni',
+  },
+  {
+    up: migration_20261204_172204_cookie_lista_bez_gtm.up,
+    down: migration_20261204_172204_cookie_lista_bez_gtm.down,
+    name: '20261204_172204_cookie_lista_bez_gtm'
   },
 ];
