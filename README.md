@@ -100,4 +100,5 @@ src/
 
 ## Nasazení
 
-Postup pro vlastní VPS (Docker) je v [NASAZENI.md](NASAZENI.md).
+- Railway (doporučeno, bez vlastního serveru): [NASAZENI-RAILWAY.md](NASAZENI-RAILWAY.md)
+- vlastní VPS s Dockerem: [NASAZENI.md](NASAZENI.md)

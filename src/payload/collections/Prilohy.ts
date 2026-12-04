@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
+import { ulozisteDir } from '@/lib/uloziste'
+
 import { authenticated } from '../access'
 import { ADMIN_GROUPS } from '../options'
 
@@ -19,7 +21,7 @@ export const Prilohy: CollectionConfig = {
   },
   fields: [],
   upload: {
-    staticDir: 'uploads/prilohy',
+    staticDir: ulozisteDir('uploads/prilohy'),
     mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'application/pdf'],
     adminThumbnail: ({ doc }) => (typeof doc.url === 'string' ? doc.url : null),
   },

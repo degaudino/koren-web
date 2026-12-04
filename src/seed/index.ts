@@ -18,9 +18,12 @@ const context = { disableRevalidate: true }
 
 const payload = await getPayload({ config })
 
-// ukázkové články – jen když žádné nejsou (i u webu, který už obsah má)
-const { totalDocs: pocetClanku } = await payload.count({ collection: 'clanky' })
-if (!pocetClanku) {
+// --pri-startu: spouští se při každém startu serveru – naplní jen úplně prázdný web
+const priStartu = process.argv.includes('--pri-startu')
+
+const zalozitClanky = async () => {
+  const { totalDocs } = await payload.count({ collection: 'clanky' })
+  if (totalDocs) return
   payload.logger.info('Zakládám ukázkové články…')
   for (const clanek of CLANKY_VYCHOZI) {
     await payload.create({ collection: 'clanky', data: { ...clanek, _status: 'published' }, context })
@@ -29,6 +32,8 @@ if (!pocetClanku) {
 
 const existing = await payload.findGlobal({ slug: 'stranka', depth: 0 })
 if (existing.hero?.nadpis && !force) {
+  // ruční `pnpm seed` doplní ukázkové články i do webu, který už obsah má
+  if (!priStartu) await zalozitClanky()
   payload.logger.info('Obsah už existuje – nic nepřepisuji. Pro přepsání: pnpm seed:force')
   process.exit(0)
 }
@@ -53,6 +58,8 @@ if (email && password) {
     payload.logger.info(`Založen admin ${email}`)
   }
 }
+
+await zalozitClanky()
 
 payload.logger.info('Hotovo.')
 process.exit(0)

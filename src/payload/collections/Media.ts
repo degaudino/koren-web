@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
+import { ulozisteDir } from '@/lib/uloziste'
+
 import { anyone, authenticated } from '../access'
 import { ADMIN_GROUPS } from '../options'
 
@@ -23,7 +25,7 @@ export const Media: CollectionConfig = {
     },
   ],
   upload: {
-    staticDir: 'media',
+    staticDir: ulozisteDir('media'),
     mimeTypes: ['image/*', 'video/mp4', 'video/webm'],
     focalPoint: true,
     imageSizes: [

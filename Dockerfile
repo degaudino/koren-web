@@ -29,5 +29,6 @@ RUN mkdir -p data media uploads && chown -R node:node data media uploads .next
 USER node
 
 EXPOSE 3000
-# Při startu Payload sám spustí čekající migrace databáze
-CMD ["pnpm", "start"]
+# Při startu se spustí čekající migrace databáze a úplně prázdný web
+# se naplní výchozím obsahem (existující obsah se nikdy nepřepisuje)
+CMD ["pnpm", "start:prod"]
