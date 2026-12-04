@@ -11,7 +11,14 @@ export const Users: CollectionConfig = {
     defaultColumns: ['jmeno', 'email', 'role'],
     group: ADMIN_GROUPS.system,
   },
-  auth: true,
+  auth: {
+    cookies: {
+      // přihlašovací cookie jen přes HTTPS (Railway); lokálně (http://localhost) by se neuložila.
+      // Pro produkční běh bez HTTPS (např. docker na vlastním počítači) nastavte COOKIE_SECURE=false.
+      secure: process.env.NODE_ENV === 'production' && process.env.COOKIE_SECURE !== 'false',
+      sameSite: 'Lax',
+    },
+  },
   access: {
     read: isAdminOrSelf,
     create: isAdmin,

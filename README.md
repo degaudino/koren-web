@@ -25,6 +25,7 @@ pnpm dev
 | `NEXT_PUBLIC_SERVER_URL` | Veřejná adresa webu (např. `https://koren-stoly.cz`). Použije se v odkazech v e-mailech. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | SMTP server pro odesílání e-mailů. Bez `SMTP_HOST` se e-maily jen vypisují do konzole. |
 | `SMTP_FROM`, `SMTP_FROM_NAME` | Odesílatel upozornění, výchozí jméno je „Web KOŘEN“ |
+| `COOKIE_SECURE` | Nepovinné. V produkci se přihlašovací cookie posílá jen přes HTTPS. Pro produkční běh bez HTTPS (např. Docker na vlastním počítači) nastavte `false`. |
 | `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` | Nepovinné. Pokud jsou vyplněné, `pnpm seed` založí admin účet. |
 
 ## Co se dá upravit v administraci
