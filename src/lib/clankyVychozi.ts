@@ -1,5 +1,15 @@
 import { lexical } from './lexical'
 
+/** Výchozí nadpis a úvod přehledu /clanky (upravitelné v administraci – Stránka Články). */
+export const CLANKY_STRANKA_VYCHOZI = {
+  nadtitulek: 'Články',
+  nadpis: 'Z dílny',
+  perex: 'Jak vybrat dřevo, jak se starat o stůl z masivu a co se u nás zrovna děje.',
+  prazdno: 'Zatím tu žádné články nejsou. Brzy něco napíšeme.',
+  seoTitle: 'Články z dílny',
+  seoDescription: 'Jak vybrat dřevo, jak pečovat o stůl z masivu a co se děje v dílně. Články truhlářské dílny KOŘEN.',
+}
+
 /** Ukázkové články – zakládá je seed, když v administraci ještě žádné nejsou. */
 export const CLANKY_VYCHOZI = [
   {

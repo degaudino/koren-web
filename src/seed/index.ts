@@ -8,7 +8,7 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
 
-import { CLANKY_VYCHOZI } from '@/lib/clankyVychozi'
+import { CLANKY_STRANKA_VYCHOZI, CLANKY_VYCHOZI } from '@/lib/clankyVychozi'
 import { KONTAKT_VYCHOZI } from '@/lib/kontaktVychozi'
 
 import { nastaveni, realizace, stranka } from './data'
@@ -37,6 +37,7 @@ payload.logger.info('Zapisuji obsah stránky a nastavení…')
 await payload.updateGlobal({ slug: 'stranka', data: stranka, context })
 await payload.updateGlobal({ slug: 'nastaveni', data: nastaveni, context })
 await payload.updateGlobal({ slug: 'kontakt', data: KONTAKT_VYCHOZI, context })
+await payload.updateGlobal({ slug: 'clankyStranka', data: CLANKY_STRANKA_VYCHOZI, context })
 
 payload.logger.info('Zakládám ukázkové realizace…')
 await payload.delete({ collection: 'realizace', where: { id: { exists: true } }, context })

@@ -33,7 +33,7 @@ pnpm dev
 - **Realizace**: galerie hotových stolů (dřevina, podnož, fotky).
 - **Poptávky**: zprávy z formuláře na webu, včetně stavu (nová / řeší se / vyřízeno / spam), interní poznámky a přiložené inspirace.
 - **Nastavení webu**: kontakty, adresa dílny, e-mail pro nové poptávky, sociální sítě a SEO.
-- **Články**: stránka `/clanky` (přehled) a `/clanky/<adresa>` (detail). Článek má název, perex, hlavní obrázek, text s nadpisy, odrážkami, odkazy a obrázky, datum publikace a SEO. Rozpracovaný článek se uloží jako koncept a na webu se ukáže až po kliknutí na **Publikovat**. Adresa se vytvoří z názvu.
+- **Články**: stránka `/clanky` (přehled) a `/clanky/<adresa>` (detail). Článek má název, perex, hlavní obrázek, text s nadpisy, odrážkami, odkazy a obrázky, datum publikace a SEO. Rozpracovaný článek se uloží jako koncept a na webu se ukáže až po kliknutí na **Publikovat**. Adresa se vytvoří z názvu. Nadpis a úvodní text přehledu se mění v **Stránka Články**.
 - **Stránka Kontakt**: text stránky `/kontakt` – nadpis, úvod, otevírací doba, „Jak k nám“, výzva k poptávce a SEO. Telefon, e-mail, adresa a IČO se doplní z Nastavení webu, odkaz na mapu se vytvoří z adresy dílny (Mapy.cz).
 - **Zásady osobních údajů**: text stránky `/zasady-ochrany-osobnich-udaju`, rozdělený do sekcí. Údaje o správci (název, IČO, adresa, e-mail) se doplní z Nastavení webu. Výchozí znění je návrh, který je před spuštěním webu potřeba nechat zkontrolovat.
 

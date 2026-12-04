@@ -15,6 +15,7 @@ import { Poptavky } from './payload/collections/Poptavky'
 import { Prilohy } from './payload/collections/Prilohy'
 import { Realizace } from './payload/collections/Realizace'
 import { Users } from './payload/collections/Users'
+import { ClankyStranka } from './payload/globals/ClankyStranka'
 import { Kontakt } from './payload/globals/Kontakt'
 import { Nastaveni } from './payload/globals/Nastaveni'
 import { Stranka } from './payload/globals/Stranka'
@@ -53,7 +54,7 @@ export default buildConfig({
     fallbackLanguage: 'cs',
   },
   collections: [Realizace, Clanky, Media, Poptavky, Prilohy, Users],
-  globals: [Stranka, Kontakt, Nastaveni, Zasady],
+  globals: [Stranka, ClankyStranka, Kontakt, Nastaveni, Zasady],
   editor: lexicalEditor(),
   // Web používá jen REST API a Local API – GraphQL není potřeba
   graphQL: { disable: true },

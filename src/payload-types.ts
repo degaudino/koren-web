@@ -97,12 +97,14 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     stranka: Stranka;
+    clankyStranka: ClankyStranka;
     kontakt: Kontakt;
     nastaveni: Nastaveni;
     zasady: Zasady;
   };
   globalsSelect: {
     stranka: StrankaSelect<false> | StrankaSelect<true>;
+    clankyStranka: ClankyStrankaSelect<false> | ClankyStrankaSelect<true>;
     kontakt: KontaktSelect<false> | KontaktSelect<true>;
     nastaveni: NastaveniSelect<false> | NastaveniSelect<true>;
     zasady: ZasadySelect<false> | ZasadySelect<true>;
@@ -696,6 +698,26 @@ export interface Stranka {
   createdAt?: string | null;
 }
 /**
+ * Nadpis a úvodní text přehledu článků na /clanky. Články samotné přidáváte v kolekci Články.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clankyStranka".
+ */
+export interface ClankyStranka {
+  id: number;
+  /**
+   * Malý text nad nadpisem.
+   */
+  nadtitulek?: string | null;
+  nadpis: string;
+  perex?: string | null;
+  prazdno?: string | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Text stránky /kontakt. Telefon, e-mail, adresa a IČO se doplní automaticky z Nastavení webu.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -861,6 +883,21 @@ export interface StrankaSelect<T extends boolean = true> {
         text?: T;
         podekovani?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clankyStranka_select".
+ */
+export interface ClankyStrankaSelect<T extends boolean = true> {
+  nadtitulek?: T;
+  nadpis?: T;
+  perex?: T;
+  prazdno?: T;
+  seoTitle?: T;
+  seoDescription?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
