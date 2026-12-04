@@ -38,7 +38,7 @@ pnpm dev
 - **Stránka Kontakt**: text stránky `/kontakt` – nadpis, úvod, otevírací doba, „Jak k nám“, výzva k poptávce a SEO. Telefon, e-mail, adresa a IČO se doplní z Nastavení webu, odkaz na mapu se vytvoří z adresy dílny (Mapy.cz).
 - **Zásady osobních údajů**: text stránky `/zasady-ochrany-osobnich-udaju`, rozdělený do sekcí. Údaje o správci (název, IČO, adresa, e-mail) se doplní z Nastavení webu. Výchozí znění je návrh, který je před spuštěním webu potřeba nechat zkontrolovat.
 
-Po uložení změn se stránka sama obnoví, takže není potřeba nic znovu sestavovat.
+Změny se na webu projeví hned po uložení – stránky se vždy načítají s aktuálním obsahem, nic se znovu nesestavuje.
 
 Uživatelé mají roli **admin** (vše včetně správy uživatelů) nebo **editor** (obsah a poptávky).
 
@@ -111,10 +111,11 @@ Nastavení v GTM:
 src/
   app/(frontend)/      stránky (úvod, kontakt, články, zásady), layout, styly, server action formuláře
   app/(payload)/       administrace a API (generuje Payload)
+  app/robots.ts, sitemap.ts   robots.txt a mapa stránek (generují se z obsahu)
   components/          hlavička, patička, logo, formulář, galerie, dekorace
   lib/                 načítání obsahu, výchozí texty, pravidla příloh, e-mail
   migrations/          migrace databáze (spouští se při startu v produkci)
-  payload/             kolekce, globály, přístupová práva, hooky
+  payload/             kolekce, globály, přístupová práva, číselníky
   seed/                výchozí obsah
 ```
 

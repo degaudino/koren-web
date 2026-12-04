@@ -1,7 +1,6 @@
 import type { Access, CollectionConfig } from 'payload'
 
 import { authenticated } from '../access'
-import { revalidateCollection, revalidateCollectionDelete } from '../hooks/revalidate'
 import { ADMIN_GROUPS } from '../options'
 import { slugify } from '@/lib/slug'
 
@@ -24,10 +23,6 @@ export const Clanky: CollectionConfig = {
     create: authenticated,
     update: authenticated,
     delete: authenticated,
-  },
-  hooks: {
-    afterChange: [revalidateCollection],
-    afterDelete: [revalidateCollectionDelete],
   },
   fields: [
     { name: 'nazev', label: 'Název', type: 'text', required: true },

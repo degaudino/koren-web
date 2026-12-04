@@ -4,7 +4,7 @@
  *   { h2: 'Nadpis' }       → nadpis
  *   { ul: ['a', 'b'] }     → odrážky
  */
-export type Blok = string | { h2: string } | { h3: string } | { ul: string[] }
+type Blok = string | { h2: string } | { h3: string } | { ul: string[] }
 
 const text = (t: string) => ({ type: 'text', text: t, format: 0, detail: 0, mode: 'normal', style: '', version: 1 })
 const spolecne = { direction: 'ltr' as const, format: '' as const, indent: 0, version: 1 }

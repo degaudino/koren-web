@@ -1,7 +1,7 @@
 /** Pravidla pro přílohy poptávky – sdílí je formulář (okamžitá kontrola) i server. */
 export const MAX_PRILOH = 3
 export const MAX_SOUBOR = 10 * 1024 * 1024
-export const MAX_CELKEM = 25 * 1024 * 1024
+const MAX_CELKEM = 25 * 1024 * 1024
 export const POVOLENE_TYPY = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'application/pdf']
 
 type Soubor = { name: string; size: number; type: string }

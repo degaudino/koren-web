@@ -1,7 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
 import { anyone, authenticated } from '../access'
-import { revalidateCollection, revalidateCollectionDelete } from '../hooks/revalidate'
 import { ADMIN_GROUPS, DREVINY, PODNOZE, TYPY_STOLU } from '../options'
 
 export const Realizace: CollectionConfig = {
@@ -19,10 +18,6 @@ export const Realizace: CollectionConfig = {
     create: authenticated,
     update: authenticated,
     delete: authenticated,
-  },
-  hooks: {
-    afterChange: [revalidateCollection],
-    afterDelete: [revalidateCollectionDelete],
   },
   fields: [
     { name: 'nazev', label: 'Název', type: 'text', required: true },

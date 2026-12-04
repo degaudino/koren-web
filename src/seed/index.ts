@@ -14,7 +14,6 @@ import { KONTAKT_VYCHOZI } from '@/lib/kontaktVychozi'
 import { nastaveni, realizace, stranka } from './data'
 
 const force = process.argv.includes('--force')
-const context = { disableRevalidate: true }
 
 const payload = await getPayload({ config })
 
@@ -26,7 +25,7 @@ const zalozitClanky = async () => {
   if (totalDocs) return
   payload.logger.info('Zakládám ukázkové články…')
   for (const clanek of CLANKY_VYCHOZI) {
-    await payload.create({ collection: 'clanky', data: { ...clanek, _status: 'published' }, context })
+    await payload.create({ collection: 'clanky', data: { ...clanek, _status: 'published' } })
   }
 }
 
@@ -39,15 +38,15 @@ if (existing.hero?.nadpis && !force) {
 }
 
 payload.logger.info('Zapisuji obsah stránky a nastavení…')
-await payload.updateGlobal({ slug: 'stranka', data: stranka, context })
-await payload.updateGlobal({ slug: 'nastaveni', data: nastaveni, context })
-await payload.updateGlobal({ slug: 'kontakt', data: KONTAKT_VYCHOZI, context })
-await payload.updateGlobal({ slug: 'clankyStranka', data: CLANKY_STRANKA_VYCHOZI, context })
+await payload.updateGlobal({ slug: 'stranka', data: stranka })
+await payload.updateGlobal({ slug: 'nastaveni', data: nastaveni })
+await payload.updateGlobal({ slug: 'kontakt', data: KONTAKT_VYCHOZI })
+await payload.updateGlobal({ slug: 'clankyStranka', data: CLANKY_STRANKA_VYCHOZI })
 
 payload.logger.info('Zakládám ukázkové realizace…')
-await payload.delete({ collection: 'realizace', where: { id: { exists: true } }, context })
+await payload.delete({ collection: 'realizace', where: { id: { exists: true } } })
 for (const item of realizace) {
-  await payload.create({ collection: 'realizace', data: item, context })
+  await payload.create({ collection: 'realizace', data: item })
 }
 
 const { SEED_ADMIN_EMAIL: email, SEED_ADMIN_PASSWORD: password } = process.env

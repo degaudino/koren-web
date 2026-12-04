@@ -1,6 +1,6 @@
 import { TYPY_STOLU } from '@/payload/options'
 
-export type PoptavkaProEmail = {
+type PoptavkaProEmail = {
   id: number | string
   jmeno: string
   email: string

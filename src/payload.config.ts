@@ -73,7 +73,7 @@ export default buildConfig({
     client: {
       url: process.env.DATABASE_URL || '',
     },
-    // WAL: čtení neblokuje zápis (web, administrace a noční záloha běží současně);
+    // WAL: čtení neblokuje zápis (web a administrace běží současně);
     // při souběžném zápisu se počká až 5 s, místo okamžité chyby „database is locked“
     wal: true,
     busyTimeout: 5000,
@@ -87,5 +87,4 @@ export default buildConfig({
   },
   email,
   sharp,
-  plugins: [],
 })

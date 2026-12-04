@@ -14,7 +14,7 @@ describe('články', () => {
   })
 
   afterAll(async () => {
-    for (const id of vytvorene) await payload.delete({ collection: 'clanky', id, context: { disableRevalidate: true } })
+    for (const id of vytvorene) await payload.delete({ collection: 'clanky', id })
   })
 
   it('slugify odstraní diakritiku a interpunkci', () => {
@@ -26,7 +26,6 @@ describe('články', () => {
       collection: 'clanky',
       draft: true,
       data: { nazev: 'Testovací koncept článku', perex: 'Test', obsah: lexical(['Text']), _status: 'draft' },
-      context: { disableRevalidate: true },
     })
     vytvorene.push(koncept.id)
     expect(koncept.slug).toBe('testovaci-koncept-clanku')

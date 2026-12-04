@@ -1,7 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
 import { anyone, authenticated } from '../access'
-import { revalidateGlobal } from '../hooks/revalidate'
 import { KONTAKT_VYCHOZI as V } from '@/lib/kontaktVychozi'
 
 import { ADMIN_GROUPS } from '../options'
@@ -18,7 +17,6 @@ export const Kontakt: GlobalConfig = {
     description: 'Text stránky /kontakt. Telefon, e-mail, adresa a IČO se doplní automaticky z Nastavení webu.',
   },
   access: { read: anyone, update: authenticated },
-  hooks: { afterChange: [revalidateGlobal] },
   fields: [
     {
       type: 'tabs',

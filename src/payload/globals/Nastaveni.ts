@@ -1,7 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
 import { anyone, authenticated } from '../access'
-import { revalidateGlobal } from '../hooks/revalidate'
 import { ADMIN_GROUPS } from '../options'
 import { GTM_ID } from '@/lib/mereni'
 
@@ -11,7 +10,6 @@ export const Nastaveni: GlobalConfig = {
   label: 'Nastavení webu',
   admin: { group: ADMIN_GROUPS.obsah },
   access: { read: anyone, update: authenticated },
-  hooks: { afterChange: [revalidateGlobal] },
   fields: [
     {
       type: 'tabs',

@@ -1,8 +1,14 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
-import tsconfigPaths from 'vite-tsconfig-paths'
 
 export default defineConfig({
-  plugins: [tsconfigPaths()],
+  resolve: {
+    // stejné zkratky jako v tsconfig.json
+    alias: {
+      '@payload-config': fileURLToPath(new URL('./src/payload.config.ts', import.meta.url)),
+      '@/': fileURLToPath(new URL('./src/', import.meta.url)),
+    },
+  },
   test: {
     environment: 'node',
     setupFiles: ['./vitest.setup.ts'],

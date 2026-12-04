@@ -1,7 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
 import { anyone, authenticated } from '../access'
-import { revalidateGlobal } from '../hooks/revalidate'
 import { CLANKY_STRANKA_VYCHOZI as V } from '@/lib/clankyVychozi'
 
 import { ADMIN_GROUPS } from '../options'
@@ -15,7 +14,6 @@ export const ClankyStranka: GlobalConfig = {
     description: 'Nadpis a úvodní text přehledu článků na /clanky. Články samotné přidáváte v kolekci Články.',
   },
   access: { read: anyone, update: authenticated },
-  hooks: { afterChange: [revalidateGlobal] },
   fields: [
     {
       type: 'tabs',

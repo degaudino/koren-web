@@ -2,3 +2,6 @@ allowBuilds:
   esbuild: true
   sharp: true
   unrs-resolver: true
+
+# proměnné ve skriptech (NODE_OPTIONS=…) fungují i ve Windows, bez balíčku cross-env
+shellEmulator: true

@@ -1,7 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
 import { anyone, authenticated } from '../access'
-import { revalidateGlobal } from '../hooks/revalidate'
 import { ADMIN_GROUPS } from '../options'
 
 /** Texty a obrázky jednotlivých sekcí one-page webu, v pořadí, jak jdou na stránce. */
@@ -10,7 +9,6 @@ export const Stranka: GlobalConfig = {
   label: 'Obsah stránky',
   admin: { group: ADMIN_GROUPS.obsah },
   access: { read: anyone, update: authenticated },
-  hooks: { afterChange: [revalidateGlobal] },
   fields: [
     {
       type: 'tabs',
