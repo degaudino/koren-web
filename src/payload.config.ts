@@ -53,6 +53,8 @@ export default buildConfig({
   collections: [Realizace, Media, Poptavky, Prilohy, Users],
   globals: [Stranka, Nastaveni, Zasady],
   editor: lexicalEditor(),
+  // Web používá jen REST API a Local API – GraphQL není potřeba
+  graphQL: { disable: true },
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
