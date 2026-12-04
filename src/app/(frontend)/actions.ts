@@ -1,0 +1,129 @@
+'use server'
+
+import config from '@payload-config'
+import { getPayload } from 'payload'
+import { z } from 'zod'
+
+import { TYPY_STOLU } from '@/payload/options'
+
+export type PoptavkaState = {
+  status: 'idle' | 'ok' | 'error'
+  message?: string
+  errors?: Partial<Record<string, string[]>>
+  values?: Record<string, string>
+}
+
+const MAX_SOUBOR = 10 * 1024 * 1024
+const POVOLENE_TYPY = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'application/pdf']
+
+const schema = z.object({
+  jmeno: z.string().trim().min(2, { error: 'Napište, jak vám máme říkat.' }).max(100),
+  email: z.email({ error: 'Zkontrolujte e-mail, takhle na něj nedokážeme odpovědět.' }).max(200),
+  telefon: z
+    .string()
+    .trim()
+    .max(30)
+    .regex(/^[+\d\s()-]*$/, { error: 'Telefon může obsahovat jen čísla, mezery a +.' }),
+  typStolu: z.enum(['', ...TYPY_STOLU.map((t) => t.value)] as [string, ...string[]]),
+  rozmery: z.string().trim().max(100),
+  zprava: z.string().trim().max(3000, { error: 'Zpráva je příliš dlouhá (max. 3 000 znaků).' }),
+  souhlas: z.literal('on', { error: 'Bez souhlasu vám nemůžeme odpovědět.' }),
+})
+
+export async function odeslatPoptavku(_prev: PoptavkaState, formData: FormData): Promise<PoptavkaState> {
+  const raw = Object.fromEntries(
+    ['jmeno', 'email', 'telefon', 'typStolu', 'rozmery', 'zprava', 'souhlas'].map((k) => [
+      k,
+      String(formData.get(k) ?? ''),
+    ]),
+  )
+
+  // past na roboty – skryté pole, které člověk nevyplní
+  if (formData.get('web')) return { status: 'ok' }
+
+  const parsed = schema.safeParse(raw)
+  const errors: Record<string, string[]> = parsed.success ? {} : z.flattenError(parsed.error).fieldErrors
+
+  const soubor = formData.get('priloha')
+  const maSoubor = soubor instanceof File && soubor.size > 0
+  if (maSoubor) {
+    if (soubor.size > MAX_SOUBOR) errors.priloha = ['Soubor je větší než 10 MB. Zkuste menší fotku.']
+    else if (!POVOLENE_TYPY.includes(soubor.type)) errors.priloha = ['Přiložit jde fotka (JPG, PNG, WebP, HEIC) nebo PDF.']
+  }
+
+  if (!parsed.success || Object.keys(errors).length) {
+    return { status: 'error', errors, values: raw }
+  }
+
+  const data = parsed.data
+  try {
+    const payload = await getPayload({ config })
+
+    let prilohaId: number | undefined
+    if (maSoubor) {
+      const priloha = await payload.create({
+        collection: 'prilohy',
+        data: {},
+        file: {
+          data: Buffer.from(await soubor.arrayBuffer()),
+          mimetype: soubor.type,
+          name: soubor.name,
+          size: soubor.size,
+        },
+        overrideAccess: true,
+      })
+      prilohaId = priloha.id
+    }
+
+    const poptavka = await payload.create({
+      collection: 'poptavky',
+      data: {
+        jmeno: data.jmeno,
+        email: data.email,
+        telefon: data.telefon || undefined,
+        typStolu: (data.typStolu || undefined) as (typeof TYPY_STOLU)[number]['value'] | undefined,
+        rozmery: data.rozmery || undefined,
+        zprava: data.zprava || undefined,
+        priloha: prilohaId,
+        souhlas: true,
+        stav: 'nova',
+      },
+      overrideAccess: true,
+    })
+
+    // upozornění do dílny – bez e-mailového adaptéru se jen vypíše do konzole
+    try {
+      const nastaveni = await payload.findGlobal({ slug: 'nastaveni', depth: 0 })
+      const to = nastaveni.notifikaceEmail || nastaveni.email
+      if (to) {
+        await payload.sendEmail({
+          to,
+          replyTo: data.email,
+          subject: `Nová poptávka: ${data.jmeno}`,
+          text: [
+            `Jméno: ${data.jmeno}`,
+            `E-mail: ${data.email}`,
+            data.telefon && `Telefon: ${data.telefon}`,
+            data.typStolu && `Typ stolu: ${TYPY_STOLU.find((t) => t.value === data.typStolu)?.label}`,
+            data.rozmery && `Rozměry: ${data.rozmery}`,
+            data.zprava && `\n${data.zprava}`,
+            `\nDetail v administraci: /admin/collections/poptavky/${poptavka.id}`,
+          ]
+            .filter(Boolean)
+            .join('\n'),
+        })
+      }
+    } catch (err) {
+      payload.logger.error({ err }, 'Upozornění na poptávku se nepodařilo odeslat')
+    }
+
+    return { status: 'ok' }
+  } catch (err) {
+    console.error('Uložení poptávky selhalo', err)
+    return {
+      status: 'error',
+      message: 'Poptávku se nepodařilo uložit. Zkuste to prosím znovu, nebo nám napište přímo e-mailem.',
+      values: raw,
+    }
+  }
+}

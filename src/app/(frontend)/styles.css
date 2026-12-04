@@ -1,164 +1,139 @@
-:root {
-  --font-mono: 'Roboto Mono', monospace;
+@import 'tailwindcss';
+
+@theme {
+  --color-jasan: #e4e6df; /* hoblovaný jasan – pozadí */
+  --color-pila: #d3d7cc; /* piliny – plochy, linky */
+  --color-orech: #2a1e17; /* ořech – text */
+  --color-kura: #5f5044; /* kůra – vedlejší text */
+  --color-dub: #b7833f; /* olejovaný dub – akcent */
+  --color-reka: #3e5560; /* epoxidová řeka – sekce poptávky */
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  font-size: 18px;
-  line-height: 32px;
-
-  background: rgb(0, 0, 0);
-  -webkit-font-smoothing: antialiased;
-}
-
-html,
-body,
-#app {
-  height: 100%;
-}
-
-body {
-  font-family: system-ui;
-  font-size: 18px;
-  line-height: 32px;
-
-  margin: 0;
-  color: rgb(1000, 1000, 1000);
-
-  @media (max-width: 1024px) {
-    font-size: 15px;
-    line-height: 24px;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-jasan font-serif text-orech antialiased;
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-dub);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-dub);
+    color: var(--color-jasan);
   }
 }
 
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
+@layer components {
+  .nadpis-sekce {
+    @apply font-display text-4xl leading-[1.05] font-bold tracking-tight md:text-6xl;
+    font-variation-settings: 'wdth' 85;
+  }
+
+  .tlacitko {
+    @apply inline-flex items-center rounded-full bg-orech px-7 py-3.5 font-display text-lg font-semibold text-jasan transition-colors hover:bg-kura disabled:cursor-wait disabled:opacity-70;
+  }
+  .tlacitko--svetle {
+    @apply bg-jasan text-orech hover:bg-white;
+  }
+
+  /* formulář na tmavé „řece“ */
+  .pole label {
+    @apply mb-1.5 block font-display text-base font-medium;
+  }
+  .pole .volitelne {
+    @apply font-serif text-sm font-normal opacity-70;
+  }
+  .pole input:not([type='file']),
+  .pole select,
+  .pole textarea {
+    @apply w-full rounded-md border border-jasan/30 bg-jasan/8 px-4 py-3 text-jasan placeholder:text-jasan/45 focus:border-jasan focus:outline-none;
+  }
+  .pole select option {
+    @apply text-orech;
+  }
+  .pole input[aria-invalid='true'],
+  .pole textarea[aria-invalid='true'] {
+    @apply border-[#F2C1AE];
+  }
+  .pole input[type='file'] {
+    @apply block w-full text-base file:mr-4 file:rounded-full file:border-0 file:bg-jasan file:px-4 file:py-2 file:font-display file:font-semibold file:text-orech;
+  }
+
+  /* náhled dřeva, dokud nejsou fotky */
+  .drevo {
+    background:
+      repeating-linear-gradient(
+        96deg,
+        transparent 0 7px,
+        rgb(0 0 0 / 0.07) 7px 8px,
+        transparent 8px 19px,
+        rgb(255 255 255 / 0.06) 19px 21px
+      ),
+      repeating-radial-gradient(ellipse 140% 18% at 30% 120%, var(--drevo-a) 0 14px, var(--drevo-b) 14px 17px),
+      var(--drevo-a);
+  }
+
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary .znak {
+    transition: transform 0.2s;
+  }
+  .faq details[open] summary .znak {
+    transform: rotate(45deg);
+  }
 }
 
-h1 {
-  margin: 40px 0;
-  font-size: 64px;
-  line-height: 70px;
-  font-weight: bold;
-
-  @media (max-width: 1024px) {
-    margin: 24px 0;
-    font-size: 42px;
-    line-height: 42px;
-  }
-
-  @media (max-width: 768px) {
-    font-size: 38px;
-    line-height: 38px;
-  }
-
-  @media (max-width: 400px) {
-    font-size: 32px;
-    line-height: 32px;
+/* jediná animace webu: letokruhy se vykreslí od dřeně ven */
+.letokruh {
+  fill: none;
+  stroke: var(--color-dub);
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: kresli 1.4s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+.letokruh.trhlina {
+  stroke: var(--color-orech);
+  stroke-width: 1.6;
+}
+@keyframes kresli {
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
-p {
-  margin: 24px 0;
-
-  @media (max-width: 1024px) {
-    margin: calc(var(--base) * 0.75) 0;
+.hotovo {
+  animation: objev 0.4s ease-out;
+}
+@keyframes objev {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
   }
 }
 
-a {
-  color: currentColor;
-
-  &:focus {
-    opacity: 0.8;
-    outline: none;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-
-  &:active {
-    opacity: 0.7;
-    outline: none;
-  }
-}
-
-svg {
-  vertical-align: middle;
-}
-
-.home {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  height: 100vh;
-  padding: 45px;
-  max-width: 1024px;
-  margin: 0 auto;
-  overflow: hidden;
-
-  @media (max-width: 400px) {
-    padding: 24px;
-  }
-
-  .content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    flex-grow: 1;
-
-    h1 {
-      text-align: center;
-    }
-  }
-
-  .links {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    a {
-      text-decoration: none;
-      padding: 0.25rem 0.5rem;
-      border-radius: 4px;
-    }
-
-    .admin {
-      color: rgb(0, 0, 0);
-      background: rgb(1000, 1000, 1000);
-      border: 1px solid rgb(0, 0, 0);
-    }
-
-    .docs {
-      color: rgb(1000, 1000, 1000);
-      background: rgb(0, 0, 0);
-      border: 1px solid rgb(1000, 1000, 1000);
-    }
-  }
-
-  .footer {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-
-    @media (max-width: 1024px) {
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    p {
-      margin: 0;
-    }
-
-    .codeLink {
-      text-decoration: none;
-      padding: 0 0.5rem;
-      background: rgb(60, 60, 60);
-      border-radius: 4px;
-    }
+  .letokruh,
+  .hotovo {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }

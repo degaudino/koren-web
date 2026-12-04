@@ -1,19 +1,46 @@
+import type { Metadata } from 'next'
+import { Bricolage_Grotesque, Source_Serif_4 } from 'next/font/google'
 import React from 'react'
+
+import { asMedia, getContent } from '@/lib/content'
 import './styles.css'
 
-export const metadata = {
-  description: 'A blank template using Payload in a Next.js app.',
-  title: 'Payload Blank Template',
+const bricolage = Bricolage_Grotesque({
+  subsets: ['latin', 'latin-ext'],
+  axes: ['wdth', 'opsz'],
+  variable: '--font-bricolage',
+  display: 'swap',
+})
+
+const sourceSerif = Source_Serif_4({
+  subsets: ['latin', 'latin-ext'],
+  axes: ['opsz'],
+  style: ['normal', 'italic'],
+  variable: '--font-source-serif',
+  display: 'swap',
+})
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { nastaveni } = await getContent()
+  const og = asMedia(nastaveni.ogImage)
+  return {
+    title: nastaveni.seoTitle,
+    description: nastaveni.seoDescription ?? undefined,
+    metadataBase: process.env.NEXT_PUBLIC_SERVER_URL ? new URL(process.env.NEXT_PUBLIC_SERVER_URL) : undefined,
+    openGraph: {
+      title: nastaveni.seoTitle,
+      description: nastaveni.seoDescription ?? undefined,
+      locale: 'cs_CZ',
+      type: 'website',
+      images: og?.url ? [{ url: og.sizes?.large?.url || og.url, alt: og.alt }] : undefined,
+    },
+  }
 }
 
-export default async function RootLayout(props: { children: React.ReactNode }) {
-  const { children } = props
-
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body>
-        <main>{children}</main>
-      </body>
+    <html lang="cs" className={`${bricolage.variable} ${sourceSerif.variable}`}>
+      <body>{children}</body>
     </html>
   )
 }

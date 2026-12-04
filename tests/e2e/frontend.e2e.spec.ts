@@ -1,20 +1,19 @@
-import { test, expect, Page } from '@playwright/test'
+import { test, expect } from '@playwright/test'
 
 test.describe('Frontend', () => {
-  let page: Page
-
-  test.beforeAll(async ({ browser }, testInfo) => {
-    const context = await browser.newContext()
-    page = await context.newPage()
-  })
-
-  test('can go on homepage', async ({ page }) => {
+  test('zobrazí úvod a poptávkový formulář', async ({ page }) => {
     await page.goto('http://localhost:3000')
 
-    await expect(page).toHaveTitle(/Payload Blank Template/)
+    await expect(page).toHaveTitle(/KOŘEN/)
+    await expect(page.locator('h1')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Odeslat poptávku' })).toBeVisible()
+  })
 
-    const heading = page.locator('h1').first()
+  test('formulář ukáže chyby u prázdných povinných polí', async ({ page }) => {
+    await page.goto('http://localhost:3000/#poptavka')
+    await page.getByRole('button', { name: 'Odeslat poptávku' }).click()
 
-    await expect(heading).toHaveText('Welcome to your new project.')
+    await expect(page.getByText('Napište, jak vám máme říkat.')).toBeVisible()
+    await expect(page.getByText('Bez souhlasu vám nemůžeme odpovědět.')).toBeVisible()
   })
 })

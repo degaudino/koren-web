@@ -67,8 +67,11 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
+    realizace: Realizace;
     media: Media;
+    poptavky: Poptavky;
+    prilohy: Prilohy;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -76,19 +79,28 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
+    realizace: RealizaceSelect<false> | RealizaceSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    poptavky: PoptavkySelect<false> | PoptavkySelect<true>;
+    prilohy: PrilohySelect<false> | PrilohySelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
   };
   db: {
-    defaultIDType: string;
+    defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    stranka: Stranka;
+    nastaveni: Nastaveni;
+  };
+  globalsSelect: {
+    stranka: StrankaSelect<false> | StrankaSelect<true>;
+    nastaveni: NastaveniSelect<false> | NastaveniSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -118,11 +130,139 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Hotové stoly zobrazené v galerii v sekci „Naše stoly“.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "realizace".
+ */
+export interface Realizace {
+  id: number;
+  nazev: string;
+  /**
+   * Např. „Pro rodinu z Brna, která chtěla stůl pro 10 lidí.“
+   */
+  popis?: string | null;
+  /**
+   * První fotka se použije jako náhled.
+   */
+  fotky?: (number | Media)[] | null;
+  typ: 'jidelni' | 'river' | 'konferencni' | 'pracovni' | 'jine';
+  drevo?: ('dub' | 'orech' | 'jasan' | 'jilm') | null;
+  podnoz?: ('ocel' | 'drevo' | 'nerez' | 'elektricka') | null;
+  rozmery?: string | null;
+  misto?: string | null;
+  zobrazit?: boolean | null;
+  /**
+   * Nižší číslo = dříve v galerii.
+   */
+  poradi?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  /**
+   * Krátký popis pro nevidomé a vyhledávače, např. „Ořechový jídelní stůl v kuchyni“.
+   */
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumbnail?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    large?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    hero?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "poptavky".
+ */
+export interface Poptavky {
+  id: number;
+  stav: 'nova' | 'resi-se' | 'vyrizeno' | 'zamitnuto';
+  poznamka?: string | null;
+  jmeno: string;
+  email: string;
+  telefon?: string | null;
+  typStolu?: ('jidelni' | 'river' | 'konferencni' | 'pracovni' | 'jine') | null;
+  rozmery?: string | null;
+  zprava?: string | null;
+  priloha?: (number | null) | Prilohy;
+  souhlas?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "prilohy".
+ */
+export interface Prilohy {
+  id: number;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
-  id: string;
+  id: number;
+  jmeno?: string | null;
+  /**
+   * Editor může upravovat obsah webu a poptávky, ale ne spravovat uživatele.
+   */
+  role: 'admin' | 'editor';
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -145,29 +285,10 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: string;
-  alt: string;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
-  id: string;
+  id: number;
   key: string;
   data:
     | {
@@ -184,20 +305,32 @@ export interface PayloadKv {
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
-  id: string;
+  id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: string | User;
+        relationTo: 'realizace';
+        value: number | Realizace;
       } | null)
     | ({
         relationTo: 'media';
-        value: string | Media;
+        value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'poptavky';
+        value: number | Poptavky;
+      } | null)
+    | ({
+        relationTo: 'prilohy';
+        value: number | Prilohy;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   };
   updatedAt: string;
   createdAt: string;
@@ -207,10 +340,10 @@ export interface PayloadLockedDocument {
  * via the `definition` "payload-preferences".
  */
 export interface PayloadPreference {
-  id: string;
+  id: number;
   user: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   };
   key?: string | null;
   value?:
@@ -230,7 +363,7 @@ export interface PayloadPreference {
  * via the `definition` "payload-migrations".
  */
 export interface PayloadMigration {
-  id: string;
+  id: number;
   name?: string | null;
   batch?: number | null;
   updatedAt: string;
@@ -238,26 +371,21 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
+ * via the `definition` "realizace_select".
  */
-export interface UsersSelect<T extends boolean = true> {
+export interface RealizaceSelect<T extends boolean = true> {
+  nazev?: T;
+  popis?: T;
+  fotky?: T;
+  typ?: T;
+  drevo?: T;
+  podnoz?: T;
+  rozmery?: T;
+  misto?: T;
+  zobrazit?: T;
+  poradi?: T;
   updatedAt?: T;
   createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
-    | T
-    | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
-      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -276,6 +404,110 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+  sizes?:
+    | T
+    | {
+        thumbnail?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        card?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        large?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        hero?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "poptavky_select".
+ */
+export interface PoptavkySelect<T extends boolean = true> {
+  stav?: T;
+  poznamka?: T;
+  jmeno?: T;
+  email?: T;
+  telefon?: T;
+  typStolu?: T;
+  rozmery?: T;
+  zprava?: T;
+  priloha?: T;
+  souhlas?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "prilohy_select".
+ */
+export interface PrilohySelect<T extends boolean = true> {
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users_select".
+ */
+export interface UsersSelect<T extends boolean = true> {
+  jmeno?: T;
+  role?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -316,6 +548,211 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "stranka".
+ */
+export interface Stranka {
+  id: number;
+  hero: {
+    nadtitulek?: string | null;
+    nadpis: string;
+    text?: string | null;
+    tlacitko?: string | null;
+    obrazek?: (number | null) | Media;
+  };
+  onas: {
+    nadpis: string;
+    /**
+     * Odstavce oddělte prázdným řádkem.
+     */
+    text?: string | null;
+    obrazek?: (number | null) | Media;
+    cisla?:
+      | {
+          hodnota: string;
+          popisek: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  nabidka: {
+    nadpis: string;
+    text?: string | null;
+    polozky?:
+      | {
+          nazev: string;
+          popis?: string | null;
+          cenaOd?: string | null;
+          obrazek?: (number | null) | Media;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  realizace: {
+    nadpis: string;
+    text?: string | null;
+  };
+  postup: {
+    nadpis: string;
+    kroky?:
+      | {
+          nazev: string;
+          popis?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  faq: {
+    nadpis: string;
+    otazky?:
+      | {
+          otazka: string;
+          odpoved: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  kontakt: {
+    nadpis: string;
+    text?: string | null;
+    podekovani?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "nastaveni".
+ */
+export interface Nastaveni {
+  id: number;
+  nazevFirmy: string;
+  provozovatel?: string | null;
+  ico?: string | null;
+  telefon?: string | null;
+  email: string;
+  /**
+   * Zobrazí se v kontaktech a patičce. Každý řádek zvlášť.
+   */
+  dilna?: string | null;
+  /**
+   * Kam posílat upozornění na novou poptávku. Prázdné = kontaktní e-mail. (Odesílání vyžaduje nastavený e-mailový adaptér.)
+   */
+  notifikaceEmail?: string | null;
+  instagram?: string | null;
+  facebook?: string | null;
+  seoTitle: string;
+  seoDescription?: string | null;
+  ogImage?: (number | null) | Media;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "stranka_select".
+ */
+export interface StrankaSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        nadtitulek?: T;
+        nadpis?: T;
+        text?: T;
+        tlacitko?: T;
+        obrazek?: T;
+      };
+  onas?:
+    | T
+    | {
+        nadpis?: T;
+        text?: T;
+        obrazek?: T;
+        cisla?:
+          | T
+          | {
+              hodnota?: T;
+              popisek?: T;
+              id?: T;
+            };
+      };
+  nabidka?:
+    | T
+    | {
+        nadpis?: T;
+        text?: T;
+        polozky?:
+          | T
+          | {
+              nazev?: T;
+              popis?: T;
+              cenaOd?: T;
+              obrazek?: T;
+              id?: T;
+            };
+      };
+  realizace?:
+    | T
+    | {
+        nadpis?: T;
+        text?: T;
+      };
+  postup?:
+    | T
+    | {
+        nadpis?: T;
+        kroky?:
+          | T
+          | {
+              nazev?: T;
+              popis?: T;
+              id?: T;
+            };
+      };
+  faq?:
+    | T
+    | {
+        nadpis?: T;
+        otazky?:
+          | T
+          | {
+              otazka?: T;
+              odpoved?: T;
+              id?: T;
+            };
+      };
+  kontakt?:
+    | T
+    | {
+        nadpis?: T;
+        text?: T;
+        podekovani?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "nastaveni_select".
+ */
+export interface NastaveniSelect<T extends boolean = true> {
+  nazevFirmy?: T;
+  provozovatel?: T;
+  ico?: T;
+  telefon?: T;
+  email?: T;
+  dilna?: T;
+  notifikaceEmail?: T;
+  instagram?: T;
+  facebook?: T;
+  seoTitle?: T;
+  seoDescription?: T;
+  ogImage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

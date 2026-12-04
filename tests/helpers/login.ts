@@ -19,6 +19,8 @@ export async function login({
   user,
 }: LoginOptions): Promise<void> {
   await page.goto(`${serverURL}/admin/login`)
+  // ve vývojovém režimu se administrace při prvním otevření dlouho kompiluje
+  await page.locator('#field-email').waitFor({ timeout: 90_000 })
 
   await page.fill('#field-email', user.email)
   await page.fill('#field-password', user.password)
@@ -26,6 +28,6 @@ export async function login({
 
   await page.waitForURL(`${serverURL}/admin`)
 
-  const dashboardArtifact = page.locator('span[title="Dashboard"]')
+  const dashboardArtifact = page.locator('span[title="Nástěnka"]')
   await expect(dashboardArtifact).toBeVisible()
 }

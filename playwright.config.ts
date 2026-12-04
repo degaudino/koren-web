@@ -30,7 +30,8 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'], channel: 'chromium' },
+      // PW_CHANNEL=chrome použije nainstalovaný Google Chrome (např. na macOS 13, kde Playwright Chromium nedodává)
+      use: { ...devices['Desktop Chrome'], channel: process.env.PW_CHANNEL || 'chromium' },
     },
   ],
   webServer: {
