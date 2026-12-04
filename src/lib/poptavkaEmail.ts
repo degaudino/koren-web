@@ -8,7 +8,7 @@ export type PoptavkaProEmail = {
   typStolu?: string
   rozmery?: string
   zprava?: string
-  maPrilohu: boolean
+  pocetPriloh: number
 }
 
 const escape = (s: string) =>
@@ -30,7 +30,7 @@ export function sestavitEmailPoptavky(p: PoptavkaProEmail, serverURL = '') {
     ['Telefon', p.telefon],
     ['Typ stolu', typ],
     ['Rozměry', p.rozmery],
-    ['Příloha', p.maPrilohu ? 'ano – najdete ji v administraci' : undefined],
+    ['Přílohy', p.pocetPriloh ? `${p.pocetPriloh} – najdete je v administraci` : undefined],
   ]
   const vyplnene = radky.filter((r): r is [string, string] => Boolean(r[1]))
 

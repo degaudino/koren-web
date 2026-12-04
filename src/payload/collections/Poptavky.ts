@@ -62,10 +62,12 @@ export const Poptavky: CollectionConfig = {
     },
     { name: 'zprava', label: 'Zpráva', type: 'textarea', admin: { readOnly: true } },
     {
-      name: 'priloha',
-      label: 'Příloha (inspirace)',
+      name: 'prilohy',
+      label: 'Přílohy (inspirace)',
       type: 'upload',
       relationTo: 'prilohy',
+      hasMany: true,
+      maxRows: 3,
       admin: { readOnly: true },
     },
     {

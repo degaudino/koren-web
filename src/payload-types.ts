@@ -283,7 +283,7 @@ export interface Poptavky {
   typStolu?: ('jidelni' | 'river' | 'konferencni' | 'pracovni' | 'jine') | null;
   rozmery?: string | null;
   zprava?: string | null;
-  priloha?: (number | null) | Prilohy;
+  prilohy?: (number | Prilohy)[] | null;
   souhlas?: boolean | null;
   updatedAt: string;
   createdAt: string;
@@ -537,7 +537,7 @@ export interface PoptavkySelect<T extends boolean = true> {
   typStolu?: T;
   rozmery?: T;
   zprava?: T;
-  priloha?: T;
+  prilohy?: T;
   souhlas?: T;
   updatedAt?: T;
   createdAt?: T;

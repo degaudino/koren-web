@@ -6,6 +6,7 @@ import { getPayload } from 'payload'
 import { z } from 'zod'
 
 import { sestavitEmailPoptavky } from '@/lib/poptavkaEmail'
+import { zkontrolovatPrilohy } from '@/lib/prilohy'
 import { TYPY_STOLU } from '@/payload/options'
 
 export type PoptavkaState = {
@@ -14,9 +15,6 @@ export type PoptavkaState = {
   errors?: Partial<Record<string, string[]>>
   values?: Record<string, string>
 }
-
-const MAX_SOUBOR = 10 * 1024 * 1024
-const POVOLENE_TYPY = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'application/pdf']
 
 const schema = z.object({
   jmeno: z.string().trim().min(2, { error: 'Napište, jak vám máme říkat.' }).max(100),
@@ -46,12 +44,12 @@ export async function odeslatPoptavku(_prev: PoptavkaState, formData: FormData):
   const parsed = schema.safeParse(raw)
   const errors: Record<string, string[]> = parsed.success ? {} : z.flattenError(parsed.error).fieldErrors
 
-  const soubor = formData.get('priloha')
-  const maSoubor = soubor instanceof File && soubor.size > 0
-  if (maSoubor) {
-    if (soubor.size > MAX_SOUBOR) errors.priloha = ['Soubor je větší než 10 MB. Zkuste menší fotku.']
-    else if (!POVOLENE_TYPY.includes(soubor.type)) errors.priloha = ['Přiložit jde fotka (JPG, PNG, WebP, HEIC) nebo PDF.']
-  }
+  const soubory = formData.getAll('prilohy').filter((f): f is File => f instanceof File && f.size > 0)
+  const chybaPriloh = zkontrolovatPrilohy(soubory)
+  if (chybaPriloh) errors.prilohy = [chybaPriloh]
+  // prohlížeč po odeslání vybrané soubory zapomene – při chybě je potřeba vybrat je znovu
+  else if (soubory.length && (!parsed.success || Object.keys(errors).length))
+    errors.prilohy = ['Po opravě prosím vyberte přílohy znovu.']
 
   if (!parsed.success || Object.keys(errors).length) {
     return { status: 'error', errors, values: raw }
@@ -61,8 +59,8 @@ export async function odeslatPoptavku(_prev: PoptavkaState, formData: FormData):
   try {
     const payload = await getPayload({ config })
 
-    let prilohaId: number | undefined
-    if (maSoubor) {
+    const prilohyIds: number[] = []
+    for (const soubor of soubory) {
       const priloha = await payload.create({
         collection: 'prilohy',
         data: {},
@@ -74,7 +72,7 @@ export async function odeslatPoptavku(_prev: PoptavkaState, formData: FormData):
         },
         overrideAccess: true,
       })
-      prilohaId = priloha.id
+      prilohyIds.push(priloha.id)
     }
 
     const poptavka = await payload.create({
@@ -86,7 +84,7 @@ export async function odeslatPoptavku(_prev: PoptavkaState, formData: FormData):
         typStolu: (data.typStolu || undefined) as (typeof TYPY_STOLU)[number]['value'] | undefined,
         rozmery: data.rozmery || undefined,
         zprava: data.zprava || undefined,
-        priloha: prilohaId,
+        prilohy: prilohyIds,
         souhlas: true,
         stav: 'nova',
       },
@@ -112,7 +110,7 @@ export async function odeslatPoptavku(_prev: PoptavkaState, formData: FormData):
               typStolu: data.typStolu,
               rozmery: data.rozmery,
               zprava: data.zprava,
-              maPrilohu: Boolean(prilohaId),
+              pocetPriloh: prilohyIds.length,
             },
             process.env.NEXT_PUBLIC_SERVER_URL,
           ),

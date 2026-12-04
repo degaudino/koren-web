@@ -1,10 +1,11 @@
 'use client'
 
 import Link from 'next/link'
-import { useActionState, useEffect, useRef } from 'react'
+import { useActionState, useEffect, useRef, useState } from 'react'
 
 import { odeslatPoptavku, type PoptavkaState } from '@/app/(frontend)/actions'
 import { ZASADY_URL } from '@/components/Paticka'
+import { MAX_PRILOH, POVOLENE_TYPY, velikost, zkontrolovatPrilohy } from '@/lib/prilohy'
 
 type Props = {
   typy: { value: string; label: string }[]
@@ -78,20 +79,7 @@ export function PoptavkaForm({ typy, podekovani }: Props) {
         {e.zprava && <Chyba id="zprava-chyba">{e.zprava[0]}</Chyba>}
       </div>
 
-      <div className="pole sm:col-span-2">
-        <label htmlFor="priloha">
-          Fotka inspirace nebo místa <span className="volitelne">nepovinné, do 10 MB</span>
-        </label>
-        <input
-          id="priloha"
-          name="priloha"
-          type="file"
-          accept="image/jpeg,image/png,image/webp,image/heic,application/pdf"
-          aria-invalid={e.priloha ? true : undefined}
-          aria-describedby={e.priloha ? 'priloha-chyba' : undefined}
-        />
-        {e.priloha && <Chyba id="priloha-chyba">{e.priloha[0]}</Chyba>}
-      </div>
+      <Prilohy chybaServeru={e.prilohy?.[0]} />
 
       {/* past na roboty */}
       <div aria-hidden="true" className="absolute -left-[9999px]">
@@ -173,5 +161,73 @@ function Chyba({ id, children }: { id: string; children: React.ReactNode }) {
     <p id={id} className="mt-1.5 text-sm text-[#F2C1AE]">
       {children}
     </p>
+  )
+}
+
+/** Až 3 přílohy – seznam vybraných souborů s možností odebrat a okamžitá kontrola počtu, velikosti a typu. */
+function Prilohy({ chybaServeru }: { chybaServeru?: string }) {
+  const inputRef = useRef<HTMLInputElement>(null)
+  const [soubory, setSoubory] = useState<File[]>([])
+  const [chyba, setChyba] = useState<string | null>(null)
+  const zobrazenaChyba = chyba ?? (soubory.length ? undefined : chybaServeru)
+
+  const nastavit = (vybrane: File[]) => {
+    setSoubory(vybrane)
+    setChyba(zkontrolovatPrilohy(vybrane))
+  }
+
+  // FileList nejde upravit přímo – sestavíme nový přes DataTransfer, aby se odeslalo jen to, co zůstalo
+  const odebrat = (index: number) => {
+    const zbyvajici = soubory.filter((_, i) => i !== index)
+    const dt = new DataTransfer()
+    zbyvajici.forEach((f) => dt.items.add(f))
+    if (inputRef.current) {
+      inputRef.current.files = dt.files
+      if (!zbyvajici.length) inputRef.current.focus()
+    }
+    nastavit(zbyvajici)
+  }
+
+  return (
+    <div className="pole sm:col-span-2">
+      <label htmlFor="prilohy">
+        Fotky inspirace nebo místa{' '}
+        <span className="volitelne">nepovinné, až {MAX_PRILOH} soubory, každý do 10 MB</span>
+      </label>
+      <input
+        ref={inputRef}
+        id="prilohy"
+        name="prilohy"
+        type="file"
+        multiple
+        accept={POVOLENE_TYPY.join(',')}
+        aria-invalid={zobrazenaChyba ? true : undefined}
+        aria-describedby={zobrazenaChyba ? 'prilohy-chyba' : 'prilohy-napoveda'}
+        onChange={(ev) => nastavit(Array.from(ev.currentTarget.files ?? []))}
+      />
+      <p id="prilohy-napoveda" className="mt-1.5 text-sm opacity-70">
+        Více souborů vyberete najednou podržením Cmd (Mac) nebo Ctrl (Windows).
+      </p>
+      {!!soubory.length && (
+        <ul className="mt-2 space-y-1 text-sm" aria-label="Vybrané přílohy">
+          {soubory.map((f, i) => (
+            <li key={`${i}-${f.name}-${f.size}`} className="flex items-center gap-3 border-b border-jasan/15 pb-1">
+              <span className="min-w-0 flex-1 truncate">{f.name}</span>
+              <span className="shrink-0 opacity-70">{velikost(f.size)}</span>
+              <button
+                type="button"
+                onClick={() => odebrat(i)}
+                aria-label={`Odebrat soubor ${f.name}`}
+                title="Odebrat soubor"
+                className="-my-1 grid size-7 shrink-0 place-items-center rounded-full text-lg leading-none text-jasan/80 hover:bg-jasan/15 hover:text-jasan"
+              >
+                <span aria-hidden="true">×</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {zobrazenaChyba && <Chyba id="prilohy-chyba">{zobrazenaChyba}</Chyba>}
+    </div>
   )
 }

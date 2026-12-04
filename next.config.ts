@@ -8,8 +8,8 @@ const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
   experimental: {
-    // poptávkový formulář posílá přílohu až 10 MB
-    serverActions: { bodySizeLimit: '11mb' },
+    // poptávkový formulář posílá až 3 přílohy, dohromady max. 25 MB (src/lib/prilohy.ts)
+    serverActions: { bodySizeLimit: '26mb' },
   },
   images: {
     localPatterns: [

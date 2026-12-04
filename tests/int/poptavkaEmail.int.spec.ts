@@ -6,7 +6,7 @@ const zaklad = {
   id: 42,
   jmeno: 'Jana Nováková',
   email: 'jana@example.com',
-  maPrilohu: false,
+  pocetPriloh: 0,
 }
 
 describe('e-mail o nové poptávce', () => {
@@ -23,13 +23,13 @@ describe('e-mail o nové poptávce', () => {
     expect(e.html).toContain('href="https://koren.example/admin/collections/poptavky/42"')
   })
 
-  it('vynechá nevyplněná pole a zmíní přílohu', () => {
+  it('vynechá nevyplněná pole a uvede počet příloh', () => {
     const bez = sestavitEmailPoptavky(zaklad)
     expect(bez.text).not.toContain('Telefon')
-    expect(bez.text).not.toContain('Příloha')
+    expect(bez.text).not.toContain('Přílohy')
 
-    const s = sestavitEmailPoptavky({ ...zaklad, maPrilohu: true })
-    expect(s.text).toContain('Příloha: ano')
+    const s = sestavitEmailPoptavky({ ...zaklad, pocetPriloh: 3 })
+    expect(s.text).toContain('Přílohy: 3 – najdete je v administraci')
   })
 
   it('escapuje HTML z formuláře', () => {
