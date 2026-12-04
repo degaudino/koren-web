@@ -1,6 +1,6 @@
 # Produkční image webu KOŘEN (Next.js + Payload CMS + SQLite).
-# Databáze, obrázky a přílohy poptávek žijí mimo image ve složkách
-# data/, media/ a uploads/ (viz docker-compose.yml) – přežijí každou aktualizaci.
+# Databáze, obrázky a přílohy poptávek žijí mimo image na trvalém disku
+# (na Railway Volume v /data, viz NASAZENI-RAILWAY.md) – přežijí každou aktualizaci.
 
 FROM node:22-bookworm-slim
 

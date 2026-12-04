@@ -1,6 +1,6 @@
 # KOŘEN – web
 
-Jednostránkový web pro výrobu stolů z masivu na míru. Postavený na Next.js 16 a Payload CMS 3 s databází SQLite. Veškerý obsah se upravuje v administraci, kód není potřeba měnit.
+Web pro výrobu stolů z masivu na míru: úvodní stránka s poptávkovým formulářem, Kontakt, Články a Zásady osobních údajů. Postavený na Next.js 16 a Payload CMS 3 s databází SQLite. Veškerý obsah se upravuje v administraci, kód není potřeba měnit.
 
 ## Spuštění
 
@@ -43,7 +43,7 @@ Uživatelé mají roli **admin** (vše včetně správy uživatelů) nebo **edit
 
 ## Poptávkový formulář
 
-Formulář kontroluje údaje na serveru (Zod). Přijme jednu přílohu do 10 MB (JPG, PNG, WebP, HEIC nebo PDF) a skrytým polem odfiltruje roboty. Každá poptávka se uloží do administrace.
+Formulář kontroluje údaje na serveru (Zod). Přijme až 3 přílohy, každou do 10 MB a dohromady do 25 MB (JPG, PNG, WebP, HEIC nebo PDF). Vybraný soubor jde před odesláním odebrat křížkem. Skrytým polem odfiltruje roboty. Každá poptávka se uloží do administrace.
 
 ### Upozornění e-mailem
 
@@ -85,20 +85,20 @@ U ostatních hostingů najdete údaje v nastavení e-mailu. Port `465` použív�
 
 ```
 src/
-  app/(frontend)/      stránka, layout, styly, server action formuláře
+  app/(frontend)/      stránky (úvod, kontakt, články, zásady), layout, styly, server action formuláře
   app/(payload)/       administrace a API (generuje Payload)
-  components/          formulář, galerie, dekorace (letokruhy, náhled dřeva)
-  lib/content.ts       načítání obsahu pro stránku
+  components/          hlavička, patička, logo, formulář, galerie, dekorace
+  lib/                 načítání obsahu, výchozí texty, pravidla příloh, e-mail
+  migrations/          migrace databáze (spouští se při startu v produkci)
   payload/             kolekce, globály, přístupová práva, hooky
   seed/                výchozí obsah
 ```
 
 ## Známá omezení
 
-- Nahrané soubory se ukládají na disk (`media/`, `uploads/`). Web proto potřebuje server s trvalým diskem (VPS), ne hosting typu Vercel – tam by bylo nutné úložiště typu S3.
+- Nahrané soubory se ukládají na disk (`media/`, `uploads/`). Web proto potřebuje trvalý disk (na Railway Volume), ne hosting typu Vercel – tam by bylo nutné úložiště typu S3.
 - Po změně kolekcí nebo polí v `src/payload/` je potřeba vytvořit migraci: `pnpm payload migrate:create <nazev>` a commitnout ji. V produkci se schéma databáze nevytváří samo, migrace se spustí při startu webu.
 
 ## Nasazení
 
-- Railway (doporučeno, bez vlastního serveru): [NASAZENI-RAILWAY.md](NASAZENI-RAILWAY.md)
-- vlastní VPS s Dockerem: [NASAZENI.md](NASAZENI.md)
+Web běží na Railway a nasazuje se automaticky z větve `main`. Návod: [NASAZENI-RAILWAY.md](NASAZENI-RAILWAY.md)

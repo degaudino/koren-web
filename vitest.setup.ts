@@ -1,4 +1,2 @@
-// Any setup scripts you might need go here
-
-// Load .env files
+// Načte proměnné z .env (DATABASE_URL, PAYLOAD_SECRET) pro integrační testy
 import 'dotenv/config'
