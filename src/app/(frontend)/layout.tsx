@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import { Bricolage_Grotesque, Source_Serif_4 } from 'next/font/google'
 import React from 'react'
 
+import { CookieLista } from '@/components/CookieLista'
 import { asMedia, getContent } from '@/lib/content'
+import { gtmId, gtmSkript } from '@/lib/mereni'
 import './styles.css'
 
 // Obsah se čte z databáze při každém požadavku (SQLite je lokální a rychlá).
@@ -42,10 +44,22 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const { nastaveni } = await getContent()
+  // Google Tag Manager a cookies lišta jen s vyplněným ID kontejneru (Nastavení webu → Měření a cookies)
+  const gtm = gtmId(nastaveni.gtmId)
   return (
     <html lang="cs" className={`${bricolage.variable} ${sourceSerif.variable}`}>
-      <body>{children}</body>
+      {gtm && (
+        <head>
+          {/* souhlas „zakázáno“ musí platit dřív, než se GTM načte */}
+          <script id="gtm" dangerouslySetInnerHTML={{ __html: gtmSkript(gtm) }} />
+        </head>
+      )}
+      <body>
+        {children}
+        {gtm && <CookieLista />}
+      </body>
     </html>
   )
 }

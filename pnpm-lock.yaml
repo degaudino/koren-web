@@ -50,6 +50,9 @@ importers:
       sharp:
         specifier: 0.35.6
         version: 0.35.6(@types/node@22.19.9)
+      vanilla-cookieconsent:
+        specifier: ^3.3.0
+        version: 3.3.0
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -4280,6 +4283,9 @@ packages:
   uuid@13.0.2:
     resolution: {integrity: sha512-vzi9uRZ926x4XV73S/4qQaTwPXM2JBj6/6lI/byHH1jOpCzb0zDbfytgA9LcN/hzb2l7WQSQnxITOVx5un/wGw==}
     hasBin: true
+
+  vanilla-cookieconsent@3.3.0:
+    resolution: {integrity: sha512-KkFJL9W9MAOC7ipSmk1CqTY1PHBViDU81jRBRWGw1Zhx5Y3nyAQ2COYwMpEG2z2SM75HNUIOwM7NnkSJe775Tw==}
 
   vfile-message@4.0.4:
     resolution: {integrity: sha512-66ycRswIkNmHH9PHku7ADtv5RVwgIrOcuv3J8Svz6h4qgGRrKVa+9/neuKyJZUXyOpYwLTvS+whZ4R2urHHgQg==}
@@ -8972,6 +8978,8 @@ snapshots:
   utf8-byte-length@1.0.5: {}
 
   uuid@13.0.2: {}
+
+  vanilla-cookieconsent@3.3.0: {}
 
   vfile-message@4.0.4:
     dependencies:

@@ -775,6 +775,10 @@ export interface Nastaveni {
   notifikaceEmail?: string | null;
   instagram?: string | null;
   facebook?: string | null;
+  /**
+   * Po vyplnění se na webu načte Google Tag Manager a zobrazí se cookies lišta. Měřicí kódy (Google Analytics, Meta Pixel…) pak spravujete v GTM – spustí se až po souhlasu návštěvníka. Prázdné = žádné měření ani lišta. Před vyplněním upravte sekci „Cookies“ v Zásadách osobních údajů – teď uvádí, že web cookies pro měření nepoužívá.
+   */
+  gtmId?: string | null;
   seoTitle: string;
   seoDescription?: string | null;
   ogImage?: (number | null) | Media;
@@ -942,6 +946,7 @@ export interface NastaveniSelect<T extends boolean = true> {
   notifikaceEmail?: T;
   instagram?: T;
   facebook?: T;
+  gtmId?: T;
   seoTitle?: T;
   seoDescription?: T;
   ogImage?: T;

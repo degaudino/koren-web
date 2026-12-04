@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useActionState, useEffect, useRef, useState } from 'react'
 
 import { odeslatPoptavku, type PoptavkaState } from '@/app/(frontend)/actions'
-import { ZASADY_URL } from '@/components/Paticka'
+import { ZASADY_URL } from '@/lib/odkazy'
 import { MAX_PRILOH, POVOLENE_TYPY, velikost, zkontrolovatPrilohy } from '@/lib/prilohy'
 
 type Props = {

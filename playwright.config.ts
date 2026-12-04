@@ -34,6 +34,14 @@ export default defineConfig({
       name: 'chromium',
       // PW_CHANNEL=chrome použije nainstalovaný Google Chrome (např. na macOS 13, kde Playwright Chromium nedodává)
       use: { ...devices['Desktop Chrome'], channel: process.env.PW_CHANNEL || 'chromium' },
+      testIgnore: /cookies\.e2e\.spec\.ts/,
+    },
+    {
+      // mění Nastavení webu (zapíná lištu) – proto až po ostatních testech, ať jim lišta nepřekáží
+      name: 'cookies',
+      use: { ...devices['Desktop Chrome'], channel: process.env.PW_CHANNEL || 'chromium' },
+      testMatch: /cookies\.e2e\.spec\.ts/,
+      dependencies: ['chromium'],
     },
   ],
   webServer: {

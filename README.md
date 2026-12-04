@@ -68,6 +68,27 @@ SMTP_FROM=web@vase-domena.cz
 
 U ostatních hostingů najdete údaje v nastavení e-mailu. Port `465` používá šifrování SSL, ostatní porty STARTTLS. `SMTP_FROM` musí být adresa, kterou daná schránka smí odesílat, jinak zprávy skončí ve spamu nebo je server odmítne. Po změně `.env` restartujte server.
 
+## Měření a cookies lišta (Google Tag Manager)
+
+Měřicí kódy se nevkládají do kódu webu, spravují se v Google Tag Manageru (GTM).
+
+1. V GTM vytvořte kontejner typu *Web* a zkopírujte jeho ID (`GTM-XXXXXXX`).
+2. Nejdřív v administraci upravte **Zásady osobních údajů → sekce Cookies**. Výchozí text uvádí, že web cookies pro měření nepoužívá.
+3. ID vložte do **Nastavení webu → Měření a cookies**. Web pak načte GTM a zobrazí cookies lištu. Prázdné pole znamená žádné měření ani lištu.
+
+Jak to funguje:
+
+- Před načtením GTM web nastaví **Google Consent Mode v2** na „zakázáno“ (`analytics_storage`, `ad_storage`, `ad_user_data`, `ad_personalization` = `denied`).
+- Lišta má kategorie **Nezbytné** (vždy zapnuté), **Analytické** (→ `analytics_storage`) a **Marketingové** (→ `ad_storage`, `ad_user_data`, `ad_personalization`). Po každé volbě pošle do GTM `consent update` a událost `cookie_consent_update` s údaji `cookie_consent.analytics` a `cookie_consent.marketing` (true/false).
+- U vracejícího se návštěvníka se souhlas obnoví z cookie `cc_cookie` hned, ještě před prvním měřením.
+- Souhlas jde kdykoli změnit odkazem **Nastavení cookies** v patičce. Platí 6 měsíců.
+
+Nastavení v GTM:
+
+- **Značky Google** (GA4, Google Ads): souhlas respektují samy. Pro přísnější *základní režim*, který se v ČR doporučuje, jim v *Nastavení souhlasu* zapněte „Vyžadovat další souhlas“ (`analytics_storage`, resp. `ad_storage`). Bez souhlasu se pak vůbec nespustí.
+- **Ostatní značky** (Meta Pixel, Hotjar, Sklik…): v *Nastavení souhlasu* zapněte „Vyžadovat další souhlas“ s `ad_storage` (reklama) nebo `analytics_storage` (měření). Případně je spouštějte vlastní událostí `cookie_consent_update` s podmínkou na proměnnou datové vrstvy `cookie_consent.marketing` = `true`.
+- Ověření: v GTM režimu **Náhled** (Preview) je na kartě *Consent* vidět výchozí i aktualizovaný stav.
+
 ## Příkazy
 
 | Příkaz | Co dělá |

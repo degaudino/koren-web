@@ -235,3 +235,50 @@
   width: 100%;
   height: auto;
 }
+
+/* cookies lišta (vanilla-cookieconsent) v barvách webu */
+#cc-main {
+  --cc-font-family: var(--font-serif);
+  --cc-bg: var(--color-jasan);
+  --cc-primary-color: var(--color-orech);
+  --cc-secondary-color: var(--color-kura);
+  --cc-link-color: var(--color-orech);
+  --cc-modal-border-radius: 1rem;
+  --cc-btn-border-radius: 999px;
+  --cc-btn-primary-bg: var(--color-orech);
+  --cc-btn-primary-color: var(--color-jasan);
+  --cc-btn-primary-border-color: var(--color-orech);
+  --cc-btn-primary-hover-bg: var(--color-kura);
+  --cc-btn-primary-hover-color: var(--color-jasan);
+  --cc-btn-primary-hover-border-color: var(--color-kura);
+  --cc-btn-secondary-bg: var(--color-pila);
+  --cc-btn-secondary-color: var(--color-orech);
+  --cc-btn-secondary-border-color: var(--color-pila);
+  --cc-btn-secondary-hover-bg: #c4c9bb;
+  --cc-btn-secondary-hover-color: var(--color-orech);
+  --cc-btn-secondary-hover-border-color: #c4c9bb;
+  --cc-separator-border-color: var(--color-pila);
+  --cc-toggle-on-bg: var(--color-dub);
+  --cc-toggle-off-bg: var(--color-kura);
+  --cc-toggle-readonly-bg: var(--color-pila);
+  --cc-toggle-readonly-knob-icon-color: var(--color-kura);
+  --cc-cookie-category-block-bg: #eceee8;
+  --cc-cookie-category-block-border: var(--color-pila);
+  --cc-cookie-category-block-hover-bg: #f2f3ef;
+  --cc-cookie-category-block-hover-border: var(--color-pila);
+  --cc-cookie-category-expanded-block-bg: #eceee8;
+  --cc-cookie-category-expanded-block-hover-bg: #f2f3ef;
+  --cc-footer-bg: #eceee8;
+  --cc-footer-color: var(--color-kura);
+  --cc-footer-border-color: var(--color-pila);
+}
+#cc-main .cm__title,
+#cc-main .pm__title,
+#cc-main .pm__section-title,
+#cc-main .cm__btn,
+#cc-main .pm__btn {
+  font-family: var(--font-display);
+}
+#cc-main a {
+  text-decoration-color: var(--color-dub);
+}

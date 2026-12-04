@@ -3,6 +3,7 @@ import * as migration_20261204_120251_kontakt from './20261204_120251_kontakt';
 import * as migration_20261204_121739_clanky from './20261204_121739_clanky';
 import * as migration_20261204_123405_clanky_stranka from './20261204_123405_clanky_stranka';
 import * as migration_20261204_155253_vice_priloh from './20261204_155253_vice_priloh';
+import * as migration_20261204_164212_mereni from './20261204_164212_mereni';
 
 export const migrations = [
   {
@@ -28,6 +29,11 @@ export const migrations = [
   {
     up: migration_20261204_155253_vice_priloh.up,
     down: migration_20261204_155253_vice_priloh.down,
-    name: '20261204_155253_vice_priloh'
+    name: '20261204_155253_vice_priloh',
+  },
+  {
+    up: migration_20261204_164212_mereni.up,
+    down: migration_20261204_164212_mereni.down,
+    name: '20261204_164212_mereni'
   },
 ];

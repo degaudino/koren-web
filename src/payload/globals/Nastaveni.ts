@@ -3,6 +3,7 @@ import type { GlobalConfig } from 'payload'
 import { anyone, authenticated } from '../access'
 import { revalidateGlobal } from '../hooks/revalidate'
 import { ADMIN_GROUPS } from '../options'
+import { GTM_ID } from '@/lib/mereni'
 
 /** Kontakty, sociální sítě a SEO – vše, co se opakuje v hlavičce a patičce. */
 export const Nastaveni: GlobalConfig = {
@@ -55,6 +56,25 @@ export const Nastaveni: GlobalConfig = {
           fields: [
             { name: 'instagram', label: 'Instagram (URL)', type: 'text' },
             { name: 'facebook', label: 'Facebook (URL)', type: 'text' },
+          ],
+        },
+        {
+          label: 'Měření a cookies',
+          fields: [
+            {
+              name: 'gtmId',
+              label: 'ID kontejneru Google Tag Manager',
+              type: 'text',
+              admin: {
+                placeholder: 'GTM-XXXXXXX',
+                description:
+                  'Po vyplnění se na webu načte Google Tag Manager a zobrazí se cookies lišta. Měřicí kódy (Google Analytics, Meta Pixel…) pak spravujete v GTM – spustí se až po souhlasu návštěvníka. Prázdné = žádné měření ani lišta. Před vyplněním upravte sekci „Cookies“ v Zásadách osobních údajů – teď uvádí, že web cookies pro měření nepoužívá.',
+              },
+              validate: (value: unknown) =>
+                !value || (typeof value === 'string' && GTM_ID.test(value.trim().toUpperCase()))
+                  ? true
+                  : 'Zadejte ID ve tvaru GTM-XXXXXXX (najdete ho v Google Tag Manageru vpravo nahoře).',
+            },
           ],
         },
         {
