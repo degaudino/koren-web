@@ -45,7 +45,7 @@ export const Nastaveni: GlobalConfig = {
               type: 'email',
               admin: {
                 description:
-                  'Kam posílat upozornění na novou poptávku. Prázdné = kontaktní e-mail. (Odesílání vyžaduje nastavený e-mailový adaptér.)',
+                  'Kam posílat upozornění na novou poptávku. Prázdné = kontaktní e-mail. Odesílání vyžaduje nastavený SMTP server (viz README).',
               },
             },
           ],

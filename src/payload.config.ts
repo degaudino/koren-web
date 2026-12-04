@@ -1,4 +1,5 @@
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
+import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { cs } from '@payloadcms/translations/languages/cs'
 import path from 'path'
@@ -16,6 +17,21 @@ import { Stranka } from './payload/globals/Stranka'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
+
+// SMTP se zapne jen s vyplněným SMTP_HOST – jinak Payload e-maily jen vypisuje do konzole (vývoj)
+const smtpPort = Number(process.env.SMTP_PORT || 587)
+const email = process.env.SMTP_HOST
+  ? nodemailerAdapter({
+      defaultFromAddress: process.env.SMTP_FROM || process.env.SMTP_USER || '',
+      defaultFromName: process.env.SMTP_FROM_NAME || 'Web KOŘEN',
+      transportOptions: {
+        host: process.env.SMTP_HOST,
+        port: smtpPort,
+        secure: smtpPort === 465,
+        auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined,
+      },
+    })
+  : undefined
 
 export default buildConfig({
   admin: {
@@ -46,6 +62,7 @@ export default buildConfig({
   upload: {
     limits: { fileSize: 10 * 1024 * 1024 },
   },
+  email,
   sharp,
   plugins: [],
 })

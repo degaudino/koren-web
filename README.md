@@ -22,6 +22,9 @@ pnpm dev
 | --- | --- |
 | `DATABASE_URL` | Cesta k databázi SQLite, např. `file:./koren.db` |
 | `PAYLOAD_SECRET` | Dlouhý náhodný řetězec pro šifrování přihlášení |
+| `NEXT_PUBLIC_SERVER_URL` | Veřejná adresa webu (např. `https://koren-stoly.cz`). Použije se v odkazech v e-mailech. |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | SMTP server pro odesílání e-mailů. Bez `SMTP_HOST` se e-maily jen vypisují do konzole. |
+| `SMTP_FROM`, `SMTP_FROM_NAME` | Odesílatel upozornění, výchozí jméno je „Web KOŘEN“ |
 | `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` | Nepovinné. Pokud jsou vyplněné, `pnpm seed` založí admin účet. |
 
 ## Co se dá upravit v administraci
@@ -39,7 +42,28 @@ Uživatelé mají roli **admin** (vše včetně správy uživatelů) nebo **edit
 
 Formulář kontroluje údaje na serveru (Zod). Přijme jednu přílohu do 10 MB (JPG, PNG, WebP, HEIC nebo PDF) a skrytým polem odfiltruje roboty. Každá poptávka se uloží do administrace.
 
-Na e-mail se poptávky zatím neposílají, protože není nastavený e-mailový adaptér a Payload zprávy jen vypisuje do konzole. Před spuštěním webu je potřeba doplnit SMTP nebo službu typu Resend v `src/payload.config.ts`.
+### Upozornění e-mailem
+
+Na každou novou poptávku přijde upozornění na adresu z **Nastavení webu → E-mail pro nové poptávky** (pokud je prázdná, použije se kontaktní e-mail). Upozornění obsahuje údaje z formuláře a odkaz do administrace. Když na něj odpovíte, odpověď jde rovnou zákazníkovi. E-mail se odesílá až po odpovědi zákazníkovi, takže výpadek pošty formulář nerozbije: poptávka se vždy uloží a chyba se jen zapíše do logu.
+
+Pro odesílání doplňte do `.env` údaje SMTP schránky, ze které má web posílat:
+
+```
+SMTP_HOST=smtp.seznam.cz
+SMTP_PORT=465
+SMTP_USER=web@vase-domena.cz
+SMTP_PASS=heslo-ke-schrance
+SMTP_FROM=web@vase-domena.cz
+```
+
+| Poskytovatel | `SMTP_HOST` | `SMTP_PORT` |
+| --- | --- | --- |
+| Seznam (vlastní doména i @seznam.cz) | `smtp.seznam.cz` | `465` |
+| Google Workspace / Gmail | `smtp.gmail.com` | `465`, heslo musí být „heslo aplikace“ |
+| Microsoft 365 | `smtp.office365.com` | `587` |
+| Resend | `smtp.resend.com` | `465`, `SMTP_USER=resend`, heslo je API klíč |
+
+U ostatních hostingů najdete údaje v nastavení e-mailu. Port `465` používá šifrování SSL, ostatní porty STARTTLS. `SMTP_FROM` musí být adresa, kterou daná schránka smí odesílat, jinak zprávy skončí ve spamu nebo je server odmítne. Po změně `.env` restartujte server.
 
 ## Příkazy
 

@@ -1,9 +1,11 @@
 'use server'
 
 import config from '@payload-config'
+import { after } from 'next/server'
 import { getPayload } from 'payload'
 import { z } from 'zod'
 
+import { sestavitEmailPoptavky } from '@/lib/poptavkaEmail'
 import { TYPY_STOLU } from '@/payload/options'
 
 export type PoptavkaState = {
@@ -91,31 +93,34 @@ export async function odeslatPoptavku(_prev: PoptavkaState, formData: FormData):
       overrideAccess: true,
     })
 
-    // upozornění do dílny – bez e-mailového adaptéru se jen vypíše do konzole
-    try {
-      const nastaveni = await payload.findGlobal({ slug: 'nastaveni', depth: 0 })
-      const to = nastaveni.notifikaceEmail || nastaveni.email
-      if (to) {
+    // upozornění do dílny – odešle se až po odpovědi zákazníkovi, takže na SMTP nečeká
+    // a případný výpadek pošty formulář nerozbije. Bez SMTP v .env se e-mail jen vypíše do konzole.
+    after(async () => {
+      try {
+        const nastaveni = await payload.findGlobal({ slug: 'nastaveni', depth: 0 })
+        const to = nastaveni.notifikaceEmail || nastaveni.email
+        if (!to) return
         await payload.sendEmail({
           to,
           replyTo: data.email,
-          subject: `Nová poptávka: ${data.jmeno}`,
-          text: [
-            `Jméno: ${data.jmeno}`,
-            `E-mail: ${data.email}`,
-            data.telefon && `Telefon: ${data.telefon}`,
-            data.typStolu && `Typ stolu: ${TYPY_STOLU.find((t) => t.value === data.typStolu)?.label}`,
-            data.rozmery && `Rozměry: ${data.rozmery}`,
-            data.zprava && `\n${data.zprava}`,
-            `\nDetail v administraci: /admin/collections/poptavky/${poptavka.id}`,
-          ]
-            .filter(Boolean)
-            .join('\n'),
+          ...sestavitEmailPoptavky(
+            {
+              id: poptavka.id,
+              jmeno: data.jmeno,
+              email: data.email,
+              telefon: data.telefon,
+              typStolu: data.typStolu,
+              rozmery: data.rozmery,
+              zprava: data.zprava,
+              maPrilohu: Boolean(prilohaId),
+            },
+            process.env.NEXT_PUBLIC_SERVER_URL,
+          ),
         })
+      } catch (err) {
+        payload.logger.error({ err }, 'Upozornění na poptávku se nepodařilo odeslat')
       }
-    } catch (err) {
-      payload.logger.error({ err }, 'Upozornění na poptávku se nepodařilo odeslat')
-    }
+    })
 
     return { status: 'ok' }
   } catch (err) {

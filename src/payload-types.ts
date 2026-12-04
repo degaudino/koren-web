@@ -638,7 +638,7 @@ export interface Nastaveni {
    */
   dilna?: string | null;
   /**
-   * Kam posílat upozornění na novou poptávku. Prázdné = kontaktní e-mail. (Odesílání vyžaduje nastavený e-mailový adaptér.)
+   * Kam posílat upozornění na novou poptávku. Prázdné = kontaktní e-mail. Odesílání vyžaduje nastavený SMTP server (viz README).
    */
   notifikaceEmail?: string | null;
   instagram?: string | null;
