@@ -26,4 +26,27 @@ test.describe('Frontend', () => {
     await expect(page.getByRole('heading', { name: 'Kdo s vašimi údaji zachází' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Vaše práva' })).toBeVisible()
   })
+
+  test('stránka Kontakt má vlastní adresu a je v menu', async ({ page }) => {
+    await page.goto('http://localhost:3000')
+    await page.getByRole('navigation', { name: 'Hlavní', exact: true }).getByRole('link', { name: 'Kontakt' }).click()
+
+    await expect(page).toHaveURL(/\/kontakt$/)
+    await expect(page).toHaveTitle(/Kontakt/)
+    await expect(page.getByRole('navigation', { name: 'Hlavní', exact: true }).getByRole('link', { name: 'Kontakt' })).toHaveAttribute('aria-current', 'page')
+    await expect(page.locator('h1')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Otevírací doba dílny' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Zobrazit na mapě' })).toHaveAttribute('href', /mapy\.cz/)
+
+    await page.getByRole('main').getByRole('link', { name: 'Poptat stůl' }).click()
+    await expect(page).toHaveURL(/\/#poptavka$/)
+  })
+
+  test('mobilní menu otevře Kontakt', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('http://localhost:3000')
+    await page.getByText('Menu', { exact: true }).click()
+    await page.getByRole('navigation', { name: 'Hlavní (mobil)' }).getByRole('link', { name: 'Kontakt' }).click()
+    await expect(page).toHaveURL(/\/kontakt$/)
+  })
 })

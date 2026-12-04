@@ -8,6 +8,8 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
 
+import { KONTAKT_VYCHOZI } from '@/lib/kontaktVychozi'
+
 import { nastaveni, realizace, stranka } from './data'
 
 const force = process.argv.includes('--force')
@@ -24,6 +26,7 @@ if (existing.hero?.nadpis && !force) {
 payload.logger.info('Zapisuji obsah stránky a nastavení…')
 await payload.updateGlobal({ slug: 'stranka', data: stranka, context })
 await payload.updateGlobal({ slug: 'nastaveni', data: nastaveni, context })
+await payload.updateGlobal({ slug: 'kontakt', data: KONTAKT_VYCHOZI, context })
 
 payload.logger.info('Zakládám ukázkové realizace…')
 await payload.delete({ collection: 'realizace', where: { id: { exists: true } }, context })

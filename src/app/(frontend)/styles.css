@@ -137,3 +137,41 @@
     stroke-dashoffset: 0;
   }
 }
+
+/* mobilní menu (details/summary) – hamburger se mění na křížek */
+.menu-mobil summary::-webkit-details-marker {
+  display: none;
+}
+.menu-ikona {
+  position: relative;
+  width: 1.25rem;
+  height: 2px;
+  background: currentColor;
+}
+.menu-ikona::before,
+.menu-ikona::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.2s, top 0.2s;
+}
+.menu-ikona::before {
+  top: -6px;
+}
+.menu-ikona::after {
+  top: 6px;
+}
+.menu-mobil[open] .menu-ikona {
+  background: transparent;
+}
+.menu-mobil[open] .menu-ikona::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+.menu-mobil[open] .menu-ikona::after {
+  top: 0;
+  transform: rotate(-45deg);
+}

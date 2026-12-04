@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 
+import { Hlavicka } from '@/components/Hlavicka'
 import { Paticka } from '@/components/Paticka'
 import { getZasady } from '@/lib/content'
 import { ZASADY_VYCHOZI } from '@/lib/zasadyVychozi'
@@ -45,16 +45,8 @@ export default async function ZasadyPage() {
 
   return (
     <>
-      <header className="border-b border-orech/10">
-        <div className="mx-auto flex max-w-3xl items-center gap-6 px-5 py-4 md:px-10">
-          <Link href="/" className="font-display text-2xl font-extrabold tracking-tight" style={{ fontVariationSettings: "'wdth' 75" }}>
-            {nastaveni.nazevFirmy}
-          </Link>
-          <Link href="/" className="ml-auto font-display hover:text-kura">
-            ← Zpět na web
-          </Link>
-        </div>
-      </header>
+      <Hlavicka nazevFirmy={nastaveni.nazevFirmy} />
+
 
       <main id="obsah" className="mx-auto max-w-3xl px-5 py-14 md:px-10 md:py-20">
         <h1 className="font-display text-4xl font-extrabold leading-tight md:text-5xl" style={{ fontVariationSettings: "'wdth' 80" }}>

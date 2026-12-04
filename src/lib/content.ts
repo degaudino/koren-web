@@ -20,6 +20,15 @@ export const getContent = cache(async () => {
   return { stranka, nastaveni, realizace: realizace.docs }
 })
 
+export const getKontakt = cache(async () => {
+  const payload = await getPayload({ config })
+  const [nastaveni, kontakt] = await Promise.all([
+    payload.findGlobal({ slug: 'nastaveni', depth: 0 }),
+    payload.findGlobal({ slug: 'kontakt', depth: 0 }),
+  ])
+  return { nastaveni, kontakt }
+})
+
 export const getZasady = cache(async () => {
   const payload = await getPayload({ config })
   const [nastaveni, zasady] = await Promise.all([

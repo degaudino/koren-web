@@ -95,11 +95,13 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     stranka: Stranka;
+    kontakt: Kontakt;
     nastaveni: Nastaveni;
     zasady: Zasady;
   };
   globalsSelect: {
     stranka: StrankaSelect<false> | StrankaSelect<true>;
+    kontakt: KontaktSelect<false> | KontaktSelect<true>;
     nastaveni: NastaveniSelect<false> | NastaveniSelect<true>;
     zasady: ZasadySelect<false> | ZasadySelect<true>;
   };
@@ -625,6 +627,43 @@ export interface Stranka {
   createdAt?: string | null;
 }
 /**
+ * Text stránky /kontakt. Telefon, e-mail, adresa a IČO se doplní automaticky z Nastavení webu.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kontakt".
+ */
+export interface Kontakt {
+  id: number;
+  nadpis: string;
+  perex?: string | null;
+  /**
+   * Prázdné = sekce se nezobrazí.
+   */
+  oteviraciDoba?:
+    | {
+        dny: string;
+        cas: string;
+        id?: string | null;
+      }[]
+    | null;
+  oteviraciPoznamka?: string | null;
+  jakKNamNadpis?: string | null;
+  /**
+   * Parkování, doprava… Odstavce oddělte prázdným řádkem.
+   */
+  jakKNam?: string | null;
+  /**
+   * Nepovinné. Prázdné = adresa dílny se vyhledá na Mapy.cz.
+   */
+  mapaUrl?: string | null;
+  vyzvaNadpis?: string | null;
+  vyzvaText?: string | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "nastaveni".
  */
@@ -753,6 +792,32 @@ export interface StrankaSelect<T extends boolean = true> {
         text?: T;
         podekovani?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kontakt_select".
+ */
+export interface KontaktSelect<T extends boolean = true> {
+  nadpis?: T;
+  perex?: T;
+  oteviraciDoba?:
+    | T
+    | {
+        dny?: T;
+        cas?: T;
+        id?: T;
+      };
+  oteviraciPoznamka?: T;
+  jakKNamNadpis?: T;
+  jakKNam?: T;
+  mapaUrl?: T;
+  vyzvaNadpis?: T;
+  vyzvaText?: T;
+  seoTitle?: T;
+  seoDescription?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

@@ -2,6 +2,7 @@ import Image from 'next/image'
 
 import { DrevoNahled } from '@/components/DrevoNahled'
 import { Galerie, type GalerieItem } from '@/components/Galerie'
+import { Hlavicka } from '@/components/Hlavicka'
 import { Letokruhy } from '@/components/Letokruhy'
 import { Paticka } from '@/components/Paticka'
 import { PoptavkaForm } from '@/components/PoptavkaForm'
@@ -36,25 +37,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <a href="#obsah" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-jasan focus:px-4 focus:py-2">
-        Přeskočit na obsah
-      </a>
-
-      <header className="sticky top-0 z-40 border-b border-orech/10 bg-jasan/90 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center gap-6 px-5 py-3 md:px-10">
-          <a href="#" className="font-display text-2xl font-extrabold tracking-tight" style={{ fontVariationSettings: "'wdth' 75" }}>
-            {nastaveni.nazevFirmy}
-          </a>
-          <nav aria-label="Hlavní" className="ml-auto hidden items-center gap-7 font-display md:flex">
-            <a href="#stoly" className="hover:text-kura">Naše stoly</a>
-            <a href="#postup" className="hover:text-kura">Jak to probíhá</a>
-            <a href="#otazky" className="hover:text-kura">Otázky</a>
-          </nav>
-          <a href="#poptavka" className="tlacitko ml-auto !px-5 !py-2 !text-base md:ml-0">
-            Poptat stůl
-          </a>
-        </div>
-      </header>
+      <Hlavicka nazevFirmy={nastaveni.nazevFirmy} />
 
       <main id="obsah">
         {/* ÚVOD */}

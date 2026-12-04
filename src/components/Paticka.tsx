@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { KONTAKT_URL } from '@/components/Hlavicka'
 import type { Nastaveni } from '@/payload-types'
 
 export const ZASADY_URL = '/zasady-ochrany-osobnich-udaju'
@@ -13,6 +14,9 @@ export function Paticka({ nastaveni }: { nastaveni: Nastaveni }) {
         </p>
         <p>{[nastaveni.provozovatel, nastaveni.ico && `IČO ${nastaveni.ico}`].filter(Boolean).join(', ')}</p>
         <div className="flex flex-wrap gap-x-6 gap-y-2 md:ml-auto">
+          <Link href={KONTAKT_URL} className="hover:text-jasan">
+            Kontakt
+          </Link>
           <Link href={ZASADY_URL} className="hover:text-jasan">
             Zásady osobních údajů
           </Link>
