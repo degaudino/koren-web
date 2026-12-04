@@ -1,0 +1,17 @@
+.git
+.next
+node_modules
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+data
+media
+uploads
+test-results
+playwright-report
+tsconfig.tsbuildinfo
+.DS_Store
+.vscode
+AGENTS.md

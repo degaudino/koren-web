@@ -93,5 +93,9 @@ src/
 
 ## Známá omezení
 
-- `Dockerfile` a `docker-compose.yml` jsou zatím původní šablona Payloadu, která počítá s MongoDB. Pro nasazení s SQLite je potřeba je upravit, případně přejít na Postgres.
-- Nahrané soubory se ukládají na disk do `/media`. Při nasazení na hosting bez trvalého disku je potřeba úložiště typu S3.
+- Nahrané soubory se ukládají na disk (`media/`, `uploads/`). Web proto potřebuje server s trvalým diskem (VPS), ne hosting typu Vercel – tam by bylo nutné úložiště typu S3.
+- Po změně kolekcí nebo polí v `src/payload/` je potřeba vytvořit migraci: `pnpm payload migrate:create <nazev>` a commitnout ji. V produkci se schéma databáze nevytváří samo, migrace se spustí při startu webu.
+
+## Nasazení
+
+Postup pro vlastní VPS (Docker) je v [NASAZENI.md](NASAZENI.md).

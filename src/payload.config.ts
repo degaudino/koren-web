@@ -7,6 +7,8 @@ import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
+import { migrations } from './migrations'
+
 import { Media } from './payload/collections/Media'
 import { Poptavky } from './payload/collections/Poptavky'
 import { Prilohy } from './payload/collections/Prilohy'
@@ -59,6 +61,10 @@ export default buildConfig({
     client: {
       url: process.env.DATABASE_URL || '',
     },
+    // V produkci se schéma databáze nevytváří samo – při startu se spustí migrace.
+    // Po změně kolekcí/polí: pnpm payload migrate:create <nazev>
+    migrationDir: path.resolve(dirname, 'migrations'),
+    prodMigrations: migrations,
   }),
   upload: {
     limits: { fileSize: 10 * 1024 * 1024 },

@@ -5,6 +5,10 @@ import React from 'react'
 import { asMedia, getContent } from '@/lib/content'
 import './styles.css'
 
+// Obsah se čte z databáze při každém požadavku (SQLite je lokální a rychlá).
+// Web se tak dá sestavit bez databáze (Docker) a nikdy neukáže zastaralý obsah.
+export const dynamic = 'force-dynamic'
+
 const bricolage = Bricolage_Grotesque({
   subsets: ['latin', 'latin-ext'],
   axes: ['wdth', 'opsz'],

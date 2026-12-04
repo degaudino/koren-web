@@ -1,43 +1,19 @@
-version: '3'
-
+# Spuštění na serveru:  docker compose up -d --build
+# Proměnné bere z .env vedle tohoto souboru (vzor: .env.example).
 services:
-  payload:
-    image: node:22.23.5-alpine
+  web:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SERVER_URL: ${NEXT_PUBLIC_SERVER_URL}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: file:/app/data/koren.db
+    # Jen pro lokální webový server (nginx/Apache), zvenku přístupné přes doménu
     ports:
-      - '3000:3000'
+      - '127.0.0.1:${APP_PORT:-3000}:3000'
     volumes:
-      - .:/home/node/app
-      - node_modules:/home/node/app/node_modules
-    working_dir: /home/node/app/
-    command: sh -c "corepack enable && corepack prepare pnpm@latest --activate && pnpm install && pnpm dev"
-    depends_on:
-      - mongo
-      # - postgres
-    env_file:
-      - .env
-
-  # Ensure your DATABASE_URL uses 'mongo' as the hostname ie. mongodb://mongo/my-db-name
-  mongo:
-    image: mongo:latest
-    ports:
-      - '27017:27017'
-    command:
-      - --storageEngine=wiredTiger
-    volumes:
-      - data:/data/db
-    logging:
-      driver: none
-
-  # Uncomment the following to use postgres
-  # postgres:
-  #   restart: always
-  #   image: postgres:latest
-  #   volumes:
-  #     - pgdata:/var/lib/postgresql/data
-  #   ports:
-  #     - "5432:5432"
-
-volumes:
-  data:
-  # pgdata:
-  node_modules:
+      - ./data:/app/data
+      - ./media:/app/media
+      - ./uploads:/app/uploads
