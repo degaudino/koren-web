@@ -8,5 +8,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./vitest.setup.ts'],
     include: ['tests/int/**/*.int.spec.ts'],
+    // testy sdílejí jednu SQLite databázi – souběžný zápis by skončil „database is locked“
+    fileParallelism: false,
   },
 })

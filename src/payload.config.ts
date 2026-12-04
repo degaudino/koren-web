@@ -66,6 +66,10 @@ export default buildConfig({
     client: {
       url: process.env.DATABASE_URL || '',
     },
+    // WAL: čtení neblokuje zápis (web, administrace a noční záloha běží současně);
+    // při souběžném zápisu se počká až 5 s, místo okamžité chyby „database is locked“
+    wal: true,
+    busyTimeout: 5000,
     // V produkci se schéma databáze nevytváří samo – při startu se spustí migrace.
     // Po změně kolekcí/polí: pnpm payload migrate:create <nazev>
     migrationDir: path.resolve(dirname, 'migrations'),
