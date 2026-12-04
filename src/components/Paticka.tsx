@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { Logo } from '@/components/Logo'
 import { KONTAKT_URL } from '@/components/Hlavicka'
 import type { Nastaveni } from '@/payload-types'
 
@@ -9,9 +10,7 @@ export function Paticka({ nastaveni }: { nastaveni: Nastaveni }) {
   return (
     <footer className="bg-orech text-jasan/80">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-10 text-base md:flex-row md:items-center md:px-10">
-        <p className="font-display text-xl font-extrabold text-jasan" style={{ fontVariationSettings: "'wdth' 75" }}>
-          {nastaveni.nazevFirmy}
-        </p>
+        <Logo nazev={nastaveni.nazevFirmy} id="logo-paticka" className="text-2xl text-jasan" />
         <p>{[nastaveni.provozovatel, nastaveni.ico && `IČO ${nastaveni.ico}`].filter(Boolean).join(', ')}</p>
         <div className="flex flex-wrap gap-x-6 gap-y-2 md:ml-auto">
           <Link href={KONTAKT_URL} className="hover:text-jasan">

@@ -47,6 +47,13 @@ export default buildConfig({
     },
     meta: {
       titleSuffix: ' – KOŘEN administrace',
+      icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/icon.svg' }],
+    },
+    components: {
+      graphics: {
+        Logo: '/components/admin/AdminLogo#AdminLogo',
+        Icon: '/components/admin/AdminLogo#AdminIkona',
+      },
     },
   },
   i18n: {

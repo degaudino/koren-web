@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { Logo } from './Logo'
 import { MenuMobil } from './MenuMobil'
 
 export const KONTAKT_URL = '/kontakt'
@@ -34,8 +35,8 @@ export function Hlavicka({ nazevFirmy, aktivni }: { nazevFirmy: string; aktivni?
 
       <header className="sticky top-0 z-40 border-b border-orech/10 bg-jasan/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-5 py-3 md:gap-6 md:px-10">
-          <Link href="/" className="font-display text-2xl font-extrabold tracking-tight" style={{ fontVariationSettings: "'wdth' 75" }}>
-            {nazevFirmy}
+          <Link href="/" className="text-[1.6rem] hover:text-kura" aria-label={`${nazevFirmy} – úvodní stránka`}>
+            <Logo nazev={nazevFirmy} id="logo-hlavicka" />
           </Link>
 
           <nav aria-label="Hlavní" className="ml-auto hidden items-center gap-7 font-display md:flex">

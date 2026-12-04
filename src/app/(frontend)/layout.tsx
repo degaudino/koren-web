@@ -30,6 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: nastaveni.seoTitle,
     description: nastaveni.seoDescription ?? undefined,
+    icons: { icon: { url: '/icon.svg', type: 'image/svg+xml' } },
     metadataBase: process.env.NEXT_PUBLIC_SERVER_URL ? new URL(process.env.NEXT_PUBLIC_SERVER_URL) : undefined,
     openGraph: {
       title: nastaveni.seoTitle,
